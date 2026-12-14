@@ -1,0 +1,87 @@
+@property --depth-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --depth-p: 0;
+  --water-0: lab(15.1069% -2.07135 -17.1641);
+  --water-1: lab(0.6299% 0.110969 -1.89611);
+  --abyss: lab(0.297123% 0.0455901 -0.852048);
+  --water: color-mix(in oklab, var(--water-1) calc(var(--depth-p) * 100%), var(--water-0));
+  --water-above: color-mix(in oklab, var(--water) 88%, lab(65.1562% -6.9024 -20.122));
+  --ink: lab(93.0876% 0.35277 4.58177);
+  --ink-2: color-mix(in oklab, var(--ink) 66%, transparent);
+  --ink-3: color-mix(in oklab, var(--ink) 46%, transparent);
+  --ink-4: color-mix(in oklab, var(--ink) 26%, transparent);
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 28%, transparent);
+  --surface-1: color-mix(in oklab, var(--ink) 5%, transparent);
+  --surface-2: color-mix(in oklab, var(--ink) 9%, transparent);
+  --lume: lab(85.4639% -45.176 6.53361);
+  --lume-dim: color-mix(in oklab, var(--lume) 34%, transparent);
+  --lume-ink: lab(3.97738% -7.22427 -1.80069);
+  --ember: lab(75.1097% 28.5947 53.5513);
+  --font-display: var(--bricolage), "Helvetica Neue", Arial, sans-serif;
+  --font-voice: var(--fraunces), Georgia, "Times New Roman", serif;
+  --font-mono: var(--geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --rail: 0px;
+  --header-h: 64px;
+  --measure: 62ch;
+  --ease-out: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+  --dur-fast: 0.18s;
+  --dur: 0.42s;
+  --dur-slow: 0.9s;
+  color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --rail: 132px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font: inherit;
+}
+
+small {
+  font-size: 80%;
+}
+
+button {
+  letter-spacing: inherit;
+  border-radius: 0;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  vertical-align: middle;
+}
+
+img,
+video {
+  height: auto;
+}
