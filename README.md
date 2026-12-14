@@ -13,13 +13,13 @@ Open [localhost:3000](http://localhost:3000). The site includes `/`, `/projects`
 
 ## GitHub Pages
 
-1. Push the project, including `.github/workflows/pages.yml`, to the default branch (`master`).
-2. Under **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
-3. Open **Actions → Deploy to GitHub Pages → Run workflow** and select `master`. Run it again whenever you want to publish an update.
+Live site: [naufalahmadfauz.github.io/portofolio](https://naufalahmadfauz.github.io/portofolio/).
 
-The default site URL is `https://naufalahmadfauz.github.io/portofolio/`. The workflow reads the actual Pages URL at build time, including any custom domain.
+The editable source lives on `master`. GitHub Pages publishes the root of `gh-pages` whenever that branch is updated. Pushing `master` alone does not change the live site.
 
-To build the same static files locally, run `npm run build:pages` with Node.js 24 or later. It creates `out/` with HTML for each route, JavaScript, fonts, media, and responsive AVIF images. Serve that directory at `/portofolio/` or set `PAGES_URL` before building to target another URL. The workflow uploads `out/` directly; it stays out of Git.
+To publish an update, run `npm run build:pages` on `master` with Node.js 24 or later. Replace the published files on `gh-pages` with the contents of `out/`, including `.nojekyll`, and push that branch. The build pre-generates the responsive images and uses `/portofolio/` as its base path. Set `PAGES_URL` before building to target another URL.
+
+The optional **Deploy to GitHub Pages** workflow requires switching **Settings → Pages → Source** to **GitHub Actions**. In that mode, run the workflow from `master` to build and publish directly.
 
 ## Editing
 
