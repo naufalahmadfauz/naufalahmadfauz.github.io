@@ -1,7 +1,6 @@
 /* Document, skip link and water */
 html {
   background: var(--abyss);
-  color: var(--ink);
   font-family: var(--font-display);
   font-optical-sizing: auto;
   -webkit-text-size-adjust: 100%;
@@ -99,30 +98,20 @@ ul {
 }
 
 .water {
+  --water: color-mix(in oklab, var(--midnight), #010207 var(--night, 100%));
   z-index: -2;
   background: linear-gradient(
     180deg,
-    var(--water-above),
-    var(--water) 45%,
-    var(--water)
+    var(--water) 10%,
+    color-mix(in oklab, var(--water) 76%, var(--abyss))
   );
   position: fixed;
   inset: 0;
-}
-
-@supports (color: color-mix(in lab, red, red)) {
-  .water {
-    background: linear-gradient(
-      180deg,
-      var(--water-above),
-      var(--water) 45%,
-      color-mix(in oklab, var(--water) 80%, var(--abyss))
-    );
-  }
-}
-
-.water {
   pointer-events: none;
+}
+
+:root:has(.catalog) .water {
+  background: linear-gradient(var(--work-top), var(--work-bottom));
 }
 
 .snow {
@@ -217,7 +206,7 @@ ul {
 
 .zone {
   scroll-margin-top: var(--header-h);
-  padding-block: clamp(96px, 14vh, 180px);
+  padding-block: var(--zone-padding);
   position: relative;
 }
 
@@ -310,7 +299,7 @@ ul {
 .button-primary {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--abyss);
+  color: var(--lume-ink);
 }
 
 .button-primary:hover {

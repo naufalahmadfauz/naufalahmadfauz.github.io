@@ -10,6 +10,8 @@ import { Signal } from "./components/signal";
 import { Work } from "./components/work";
 import { Zone } from "./components/zone";
 
+export const viewport = { colorScheme: "light", themeColor: "#55b5f8" };
+
 function Surface() {
   return (
     <section id="surface" className="wrap surface" data-depth="0" aria-labelledby="surface-title">

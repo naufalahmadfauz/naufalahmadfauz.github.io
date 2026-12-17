@@ -1,6 +1,7 @@
 /* Surface */
 .surface {
   min-height: 100svh;
+  background: var(--waterline);
   padding-top: var(--header-h);
   isolation: isolate;
   flex-direction: column;
@@ -14,47 +15,34 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(#000 55%, #0000 100%);
-  mask-image: linear-gradient(#000 55%, #0000 100%);
+  background: linear-gradient(#55b5f8, var(--waterline));
+  -webkit-mask-image: linear-gradient(#000 55%, #0000 96%);
+  mask-image: linear-gradient(#000 55%, #0000 96%);
 }
 
-.sky img,
-.sky video {
+.sky img {
   object-fit: cover;
-  object-position: 50% 30%;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
+  object-position: 50% 14%;
 }
 
-.sky video {
-  opacity: 0;
-  transition: opacity 1.4s;
+@media (max-aspect-ratio: 1/1) {
+  .sky img {
+    object-position: 77% top;
+  }
 }
 
-.sky video[data-ready="true"] {
-  opacity: 1;
+@media (min-width: 861px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sky img {
+    animation: cloud-drift 48s ease-in-out infinite alternate -12s;
+  }
 }
 
-.sky-shade {
-  background:
-    linear-gradient(#06080e8c, #06080e00 42%),
-    radial-gradient(120% 80% at 50% 110%, #18213ab3, #18213a00 60%);
-  position: absolute;
-  inset: 0;
-}
-
-.js .sky img {
-  animation: 1.6s both sky-in;
-}
-
-@keyframes sky-in {
-  0% {
-    opacity: 0;
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-4%) scale(1.1);
   }
   to {
-    opacity: 1;
+    transform: translateX(4%) scale(1.1);
   }
 }
 
@@ -137,7 +125,8 @@
 }
 
 .js .waterline .mono {
-  background: var(--water-above);
+  z-index: 1;
+  background: var(--waterline);
   animation: rise var(--dur-slow) var(--ease-out) 0.9s both;
   padding-inline: 12px;
   position: relative;
@@ -167,6 +156,34 @@
   .waterline .mono:last-child {
     display: none;
   }
+}
+
+/* Join the gradients at the section edges, behind the drifting particles.
+   Only the space after the project list fades into dusk, even when stacked. */
+#who::before,
+#work::before,
+.signal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+#who::before {
+  background: linear-gradient(var(--waterline), var(--sunlight) 35%, var(--work-top));
+}
+
+#work::before {
+  background: linear-gradient(
+    var(--work-top),
+    var(--work-bottom) calc(100% - var(--zone-padding)),
+    var(--dusk)
+  );
+}
+
+.signal::before {
+  background: linear-gradient(var(--dusk), #0c4770 var(--signal-padding), transparent);
 }
 
 /* Sunlight */
@@ -437,7 +454,7 @@
 .index-preview-tag {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  color: var(--ink);
+  color: var(--cream);
 }
 
 .index-list {
@@ -457,7 +474,7 @@
 
 .index-list:has(.index-row[data-active="true"])
   .index-row:not([data-active="true"]) {
-  opacity: 0.55;
+  opacity: 0.92;
 }
 
 .index-row-media {
@@ -574,10 +591,12 @@
 
 /* Signal and Kit */
 .signal {
+  --signal-padding: clamp(64px, 10vh, 120px);
+  position: relative;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(40px, 6vw, 96px);
-  padding-top: clamp(64px, 10vh, 120px);
+  padding-top: var(--signal-padding);
   display: grid;
 }
 
@@ -839,7 +858,7 @@
 }
 
 .photo figcaption .mono {
-  color: var(--ink);
+  color: var(--cream);
 }
 
 @media (hover: none) {
@@ -886,6 +905,7 @@
 
 .lightbox {
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   animation: fade-in var(--dur) ease;
 }
 

@@ -20,8 +20,11 @@
   z-index: -1;
   opacity: 0;
   height: 150%;
-  transition: opacity var(--dur) ease;
-  background: linear-gradient(#06080eeb 30%, #06080e00);
+  transition:
+    opacity var(--dur) ease,
+    background-color var(--dur-fast) ease;
+  background: var(--shade);
+  mask-image: linear-gradient(#000 42%, transparent);
   position: absolute;
   inset: 0;
 }
@@ -140,6 +143,17 @@
 }
 
 @media (min-width: 1024px) {
+  .header:before {
+    /* Leave the rail's Surface label outside the header wash. */
+    mask-image:
+      linear-gradient(#000 42%, transparent),
+      linear-gradient(
+        to right,
+        #000 calc(100% - var(--rail) - var(--gutter)),
+        transparent calc(100% - var(--rail))
+      );
+    mask-composite: intersect;
+  }
   .rail {
     top: var(--header-h);
     right: calc(var(--gutter) * 0.5);
@@ -148,6 +162,9 @@
     display: block;
     position: fixed;
     bottom: 40px;
+  }
+  .rail:has(.rail-marker[data-deep]) {
+    --line: #f5f1e824;
   }
   .rail-track {
     background: var(--line);
@@ -158,17 +175,11 @@
     right: 22px;
   }
   .rail-ticks {
-    background-image: linear-gradient(
-      to right,
-      transparent calc(100% - 7px),
-      var(--line) calc(100% - 7px)
-    );
-    opacity: 0.8;
-    background-size: 100% 5%;
+    background: var(--line);
+    width: 7px;
     position: absolute;
-    inset: 8px 22px 8px 0;
-    -webkit-mask-image: linear-gradient(#000, #000);
-    mask-image: linear-gradient(#000, #000);
+    inset: 8px 22px 8px auto;
+    mask-image: repeating-linear-gradient(#000 0 1px, transparent 1px 5%);
   }
   .rail-marker {
     background: var(--lume);
@@ -200,7 +211,9 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-3);
-    text-shadow: 0 1px 14px #06080ee6;
+    text-shadow:
+      0 0 3px var(--shade),
+      0 1px 8px var(--shade);
     transition: color var(--dur-fast) ease;
     flex-direction: column;
     align-items: flex-end;
@@ -233,6 +246,28 @@
   .rail-stop[aria-current="true"] span {
     color: var(--lume);
   }
+  /* A label can straddle the light and dark halves of the gradient. */
+  .rail-stop::before {
+    content: "";
+    z-index: -1;
+    position: absolute;
+    inset: -6px;
+    background: var(--shade);
+    filter: blur(15px);
+    opacity: 0;
+    transition: opacity var(--dur-fast) ease;
+  }
+  .rail-stop[data-dusk]::before {
+    opacity: 0.3;
+  }
+  .rail-stop[data-dusk][data-deep]::before {
+    opacity: 0.2;
+  }
+  .rail-stop[data-dusk],
+  .rail-stop[data-dusk] span {
+    color: var(--ink);
+    transition: none;
+  }
 }
 
 /* Site menu */
@@ -254,6 +289,7 @@
 
 .menu {
   -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   visibility: hidden;
   opacity: 0;
   transition:

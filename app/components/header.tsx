@@ -8,6 +8,19 @@ import { newTab, numberLabel } from "./format";
 import { SiteLink, useDialog } from "./navigation";
 
 const railPosition = (depth: number) => Math.sqrt(depth / maxDepth);
+const midnight = zones[3].depth;
+
+// The fixed controls cross dusk at different times. Measure their positions
+// together with the stops so scrolling doesn't require a layout read per label.
+function measureDusk(track: HTMLSpanElement | null) {
+  const signal = document.querySelector(".signal");
+  const top = signal ? signal.getBoundingClientRect().top + window.scrollY : Infinity;
+  const controls = Array.from(document.querySelectorAll(".header, .rail-stop"), (element) => {
+    const rect = element.getBoundingClientRect();
+    return { element, y: rect.top + rect.height / 2 };
+  });
+  return { top, controls, rail: track?.getBoundingClientRect() };
+}
 
 function measureStops() {
   const stops = Array.from(document.querySelectorAll<HTMLElement>("[data-depth]"), (element) => ({
@@ -44,17 +57,28 @@ function useDepth(pathname: string) {
 
   useEffect(() => {
     let stops = measureStops();
+    let dusk = measureDusk(track.current);
     let frame = 0;
     const formatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
     const paint = () => {
       frame = 0;
-      const depth = depthAt(window.scrollY, stops);
-      const offset = railPosition(depth) * (track.current?.offsetHeight ?? 0);
-      if (marker.current) marker.current.style.transform = `translateY(${offset.toFixed(1)}px)`;
+      const scroll = window.scrollY;
+      const depth = depthAt(scroll, stops);
+      const boundary = dusk.top - scroll;
+      const offset = railPosition(depth) * (dusk.rail?.height ?? 0);
+      if (marker.current) {
+        marker.current.style.transform = `translateY(${offset.toFixed(1)}px)`;
+        marker.current.toggleAttribute("data-deep", (dusk.rail?.top ?? 0) + offset >= boundary);
+      }
       if (output.current)
         output.current.value = `${formatter.format(depth).replaceAll(",", "\u2009")} m`;
-      document.documentElement.style.setProperty("--depth-p", (depth / maxDepth).toFixed(4));
-      setScrolled(window.scrollY > 24);
+      const night = Math.max(0, (depth - midnight) / (maxDepth - midnight));
+      document.documentElement.style.setProperty("--night", `${(night * 100).toFixed(2)}%`);
+      for (const { element, y } of dusk.controls) {
+        element.toggleAttribute("data-deep", y >= boundary);
+        element.toggleAttribute("data-dusk", Math.abs(y - boundary) < 96);
+      }
+      setScrolled(scroll > 24);
       setActive(zones.findLast((zone) => depth >= zone.depth - 1)?.id ?? zones[0].id);
     };
     const update = () => {
@@ -62,6 +86,7 @@ function useDepth(pathname: string) {
     };
     const measure = () => {
       stops = measureStops();
+      dusk = measureDusk(track.current);
       update();
     };
     const resize = new ResizeObserver(measure);

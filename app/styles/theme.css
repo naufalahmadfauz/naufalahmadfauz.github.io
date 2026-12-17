@@ -1,41 +1,69 @@
-@property --depth-p {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
 :root {
-  --depth-p: 0;
-  --water-0: lab(15.1069% -2.07135 -17.1641);
-  --water-1: lab(0.6299% 0.110969 -1.89611);
+  --waterline: #b9f5ee;
+  --sunlight: #8be7ef;
+  --work-top: #76cdf4;
+  --work-bottom: #64beee;
+  --dusk: #2177a8;
+  --midnight: #0b2546;
   --abyss: lab(0.297123% 0.0455901 -0.852048);
-  --water: color-mix(in oklab, var(--water-1) calc(var(--depth-p) * 100%), var(--water-0));
-  --water-above: color-mix(in oklab, var(--water) 88%, lab(65.1562% -6.9024 -20.122));
-  --ink: lab(93.0876% 0.35277 4.58177);
-  --ink-2: color-mix(in oklab, var(--ink) 66%, transparent);
-  --ink-3: color-mix(in oklab, var(--ink) 46%, transparent);
-  --ink-4: color-mix(in oklab, var(--ink) 26%, transparent);
-  --line: color-mix(in oklab, var(--ink) 14%, transparent);
-  --line-strong: color-mix(in oklab, var(--ink) 28%, transparent);
-  --surface-1: color-mix(in oklab, var(--ink) 5%, transparent);
-  --surface-2: color-mix(in oklab, var(--ink) 9%, transparent);
-  --lume: lab(85.4639% -45.176 6.53361);
-  --lume-dim: color-mix(in oklab, var(--lume) 34%, transparent);
-  --lume-ink: lab(3.97738% -7.22427 -1.80069);
-  --ember: lab(75.1097% 28.5947 53.5513);
+  --cream: lab(93.0876% 0.35277 4.58177);
   --font-display: var(--bricolage), "Helvetica Neue", Arial, sans-serif;
   --font-voice: var(--fraunces), Georgia, "Times New Roman", serif;
   --font-mono: var(--geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --gutter: clamp(20px, 4.5vw, 72px);
   --rail: 0px;
   --header-h: 64px;
+  --zone-padding: clamp(96px, 14vh, 180px);
   --measure: 62ch;
   --ease-out: cubic-bezier(0.22, 0.8, 0.2, 1);
   --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
   --dur-fast: 0.18s;
   --dur: 0.42s;
   --dur-slow: 0.9s;
+}
+
+/* The deep Zones, overlays and fixed controls can share a viewport with daylight. */
+:root,
+.signal,
+#photos,
+#void,
+main:has(#void) ~ .footer,
+.menu,
+.header:has([aria-expanded="true"]),
+.is-locked .cursor,
+:root:has(.signal:hover, #photos:hover, #void:hover, .header[data-deep]) .cursor,
+[data-deep],
+.lightbox {
+  --ink: var(--cream);
+  --ink-2: #f5f1e8cc;
+  --ink-3: #f5f1e8b8;
+  --ink-4: #f5f1e8ad;
+  --line: #f5f1e824;
+  --line-strong: #f5f1e860;
+  --surface-1: color-mix(in oklab, var(--ink) 5%, transparent);
+  --surface-2: color-mix(in oklab, var(--ink) 9%, transparent);
+  --lume: lab(85.4639% -45.176 6.53361);
+  --lume-dim: color-mix(in oklab, var(--lume) 34%, transparent);
+  --lume-ink: lab(3.97738% -7.22427 -1.80069);
+  --ember: lab(75.1097% 28.5947 53.5513);
+  --shade: #060d1a;
   color-scheme: dark;
+  color: var(--ink);
+}
+
+:root:has(#surface, .catalog) {
+  --ink: #061b32;
+  --ink-2: #061b32e8;
+  --ink-3: #061b32d6;
+  --ink-4: #061b32ca;
+  --line: #061b3238;
+  --line-strong: #061b3280;
+  --lume: #003e47;
+  --lume-ink: #f2fffd;
+  --ember: #5d2009;
+  --shade: #91d7f7;
+  background: var(--waterline);
+  color-scheme: light;
 }
 
 @media (min-width: 1024px) {

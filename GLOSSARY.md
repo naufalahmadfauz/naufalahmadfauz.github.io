@@ -10,6 +10,9 @@ One of five stops on the dive: Surface (start), Sunlight (Who), Twilight (Work),
 **Depth**:
 The visitor's position in the dive, measured in metres from the Surface.
 
+**Waterline**:
+The boundary between the open sky at the Surface and the sunlit water of the Who **Zone**.
+
 **Catalog**:
 The complete collection of projects. The Work **Zone** features a selection from the **Catalog**.
 

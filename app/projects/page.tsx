@@ -1,5 +1,7 @@
 import { Catalog } from "./catalog";
 
+export const viewport = { colorScheme: "light", themeColor: "#76cdf4" };
+
 export const metadata = {
   title: { absolute: "Catalog | Naufal Ahmad Fauzan" },
   description:
