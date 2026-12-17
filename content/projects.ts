@@ -1,104 +1,58 @@
 export type Project = {
   name: string;
-  category: "Web" | "Games" | "Extensions";
-  url: string;
+  category: "Backend" | "Conversational AI";
+  status: "Completed" | "In development";
   image: string;
+  alt: string;
+  url?: string;
+  linkLabel: string;
   description: string;
-  summary?: string;
+  summary: string;
   tags: string[];
-  code?: boolean;
-  inDevelopment?: boolean;
   featuredOrder?: number;
 };
 
 export const projects: Project[] = [
   {
-    name: "Ludix",
-    category: "Web",
-    url: "https://hub.ludix.dev/",
-    image: "/work/ludix.png",
-    description: "Compare Steam libraries, discover shared games, and explore player insights.",
-    tags: ["Web App", "Steam", "Next.js", "Steam API"],
-    featuredOrder: 3,
-  },
-  {
-    name: "Blacktip",
-    category: "Web",
-    url: "https://blacktip.pro/",
-    image: "/work/blacktip.png",
+    name: "Muslim 101",
+    category: "Backend",
+    status: "Completed",
+    image: "/work/muslim101.webp",
+    alt: "Muslim 101 package search on desktop and mobile.",
+    url: "https://muslim101.id/",
+    linkLabel: "Visit site",
+    summary: "Bookings and payouts for an Umrah and Hajj marketplace.",
     description:
-      "Free tools for the browser, desktop, and terminal — including Black One, a native AI workspace built for chat, code, and agents.",
-    tags: ["Tools", "Web App", "Next.js", "AI", "Tailwind CSS"],
+      "At PT Muslim 101, I built the backend for booking Umrah and Hajj packages, including custom Umrah trips. I also built the admin tools staff use to manage travel agencies, transactions and payouts.",
+    tags: ["TypeScript", "Node.js", "Express.js", "Next.js"],
     featuredOrder: 1,
   },
   {
-    name: "VOIDMAP",
-    category: "Web",
-    url: "https://voidmap.yivani.dev/",
-    image: "/work/voidmap.png",
-    description: "AI depth map generator for extracting depth, matte, fog, and glow passes.",
-    tags: ["Web App", "Image Tool", "Next.js", "AI"],
+    name: "MWS",
+    category: "Backend",
+    status: "Completed",
+    image: "/work/mws.webp",
+    alt: "MyWorkSpace sales dashboard, purchase order settings and store visit survey.",
+    linkLabel: "View screens",
+    summary: "APIs for tracking store visits, stock and purchase orders in MyWorkSpace.",
+    description:
+      "I built the reporting APIs for MyWorkSpace Sales at PT Permata Indo Sejahtera. Sales reps log stock and purchase orders during store visits. Managers can track targets, filter reports by area and export them to Excel.",
+    tags: ["Express.js", "Sequelize", "PostgreSQL", "REST APIs"],
     featuredOrder: 2,
   },
   {
-    name: "LUMEN",
-    category: "Games",
-    url: "https://github.com/Yivani/Lumen",
-    image: "/work/lumen.png",
+    name: "Cognigy",
+    category: "Conversational AI",
+    status: "In development",
+    image: "/work/cognigy.webp",
+    alt: "Cognigy voice flow branching into customer lookup, pickup options and address checks.",
+    url: "/work/previews/cognigy-flow.webp",
+    linkLabel: "View flow",
+    summary: "A voice agent that checks delivery addresses and finds pickup locations for pizza orders.",
     description:
-      "LUMEN is a powerful save editor for the survival game ICARUS. It allows players to modify their save files, inventory, and character stats with an intuitive GUI interface.",
-    summary: "ICARUS Save Editor written in Python.",
-    tags: ["Game Tool", "Python", "Tkinter", "Binary Parsing"],
-    featuredOrder: 5,
-    code: true,
-  },
-  {
-    name: "YivManager",
-    category: "Extensions",
-    url: "https://marketplace.visualstudio.com/items?itemName=Yivani.yivmanager",
-    image: "/work/yivmanager.png",
-    description:
-      "A VS Code extension that helps you manage your extensions efficiently. Create profiles, batch install/export, and keep your development environment consistent across machines.",
-    summary: "Extension management for VS Code.",
-    tags: ["VS Code Extension", "Productivity", "TypeScript", "VS Code API"],
-    featuredOrder: 6,
-  },
-  {
-    name: "YivColor",
-    category: "Extensions",
-    url: "https://marketplace.visualstudio.com/items?itemName=Yivani.yivcolor",
-    image: "/work/yivcolor.png",
-    description:
-      "Generate beautiful custom VS Code themes with an intuitive interface. Adjust colors in real-time and export your unique theme to share with the community.",
-    tags: ["VS Code Extension", "Design", "TypeScript", "Color Theory"],
-  },
-  {
-    name: "ElementalMC",
-    category: "Games",
-    url: "https://elementalmc.live/",
-    image: "/work/emc.png",
-    description: "Master the four elements in an Avatar & Korra inspired survival world.",
-    tags: ["Minecraft Server", "Gaming", "Java", "Minecraft"],
-  },
-  {
-    name: "Athenayon",
-    category: "Web",
-    url: "https://athenayon.com/",
-    image: "/work/athenaya.png",
-    description:
-      "A custom-designed personal website featuring smooth animations, dark aesthetic, and responsive design. Built to showcase creative work and professional experience.",
-    tags: ["Web Design", "Portfolio", "Next.js", "Framer Motion", "Tailwind CSS"],
-  },
-  {
-    name: "Mira the Medic",
-    category: "Games",
-    url: "https://miramedic.dev/",
-    image: "/work/mira.png",
-    description:
-      "Heal the ocean, one creature at a time. A 2D underwater caretaker adventure — no combat, no killing, only care.",
-    tags: ["Game", "Godot", "Godot 4", "Pixel Art"],
-    featuredOrder: 4,
-    inDevelopment: true,
+      "At PT Sawala, I’m building a voice agent for pizza orders. I’m designing how it looks up returning customers, finds nearby branches and asks for a map pin when a spoken address is unclear.",
+    tags: ["Cognigy.AI", "LivePerson", "Google Maps"],
+    featuredOrder: 3,
   },
 ];
 

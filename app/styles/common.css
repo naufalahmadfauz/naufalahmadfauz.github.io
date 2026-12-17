@@ -361,12 +361,11 @@ ul {
   font-family: var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ember);
+  color: var(--lume);
   align-items: center;
   gap: 8px;
   font-size: 0.64rem;
   display: inline-flex;
-  translate: 0 -0.35em;
 }
 
 .status:before {
@@ -375,6 +374,13 @@ ul {
   border-radius: 50%;
   width: 6px;
   height: 6px;
+}
+
+.status[data-ongoing="true"] {
+  color: var(--ember);
+}
+
+.status[data-ongoing="true"]:before {
   animation: 2.4s ease-in-out infinite pulse;
 }
 
@@ -403,6 +409,15 @@ ul {
   content: "·";
   color: var(--ink-4);
   margin-right: 14px;
+}
+
+@media (max-width: 430px) {
+  .chips {
+    column-gap: 8px;
+  }
+  .chips li + li:before {
+    margin-right: 8px;
+  }
 }
 
 .row-links {

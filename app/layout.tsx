@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    "Portfolio of Yivani, a Berlin-based web developer and photographer. Web apps, VS Code extensions, and street photography.",
+    "Backend and conversational AI projects, including Muslim 101, MyWorkSpace and Cognigy, alongside street and travel photography.",
   icons: {
     icon: [
       { url: publicPath("/meta/favicon.ico"), sizes: "any" },

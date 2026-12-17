@@ -5,8 +5,8 @@ import { useState } from "react";
 import { projects } from "../../content/projects";
 import { BackLink } from "../components/back-link";
 import { Filters } from "../components/filters";
-import { delay, newTab, numberLabel } from "../components/format";
-import { ProjectMeta } from "../components/project-meta";
+import { delay, numberLabel } from "../components/format";
+import { ProjectLink, ProjectMeta, ProjectStatus } from "../components/project-meta";
 
 export function Catalog() {
   const [category, setCategory] = useState("All");
@@ -21,8 +21,7 @@ export function Catalog() {
           </span>
         </h1>
         <p className="lead reveal is-in" style={delay(200)}>
-          Everything I&apos;ve shipped: web apps, tools, VS Code extensions, a Minecraft server, and
-          a game in the making.
+          Two backends I’ve built and a voice agent in progress.
         </p>
         <div className="catalog-tools reveal is-in" style={delay(320)}>
           <Filters label="projects" items={projects} selected={category} onSelect={setCategory} />
@@ -34,32 +33,23 @@ export function Catalog() {
       <div className="catalog">
         {entries.map((project, index) => (
           <article className="entry reveal" key={project.name}>
-            <a
-              href={project.url}
-              {...newTab}
-              className="entry-media"
-              tabIndex={-1}
-              aria-hidden="true"
-              data-cursor="Open"
-            >
+            <ProjectLink project={project} className="entry-media" tabIndex={-1} data-cursor="Open">
               <Image
                 src={project.image}
-                alt=""
+                alt={project.alt}
                 fill
                 sizes="(max-width: 860px) 100vw, 55vw"
                 preload={index === 0}
               />
-            </a>
+            </ProjectLink>
             <div className="entry-body">
               <p className="mono">
                 <b>{numberLabel(index + 1)}</b>
                 <span>{project.category}</span>
-                {project.inDevelopment && <span className="status">In development</span>}
+                <ProjectStatus project={project} />
               </p>
               <h2 className="entry-title">
-                <a href={project.url} {...newTab}>
-                  {project.name}
-                </a>
+                <ProjectLink project={project}>{project.name}</ProjectLink>
               </h2>
               <p className="prose">{project.description}</p>
               <ProjectMeta project={project} />

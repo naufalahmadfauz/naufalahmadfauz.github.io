@@ -4,13 +4,13 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { featured, projects } from "../../content/projects";
-import { delay, newTab, numberLabel } from "./format";
+import { delay, numberLabel } from "./format";
 import { SiteLink } from "./navigation";
-import { ProjectMeta } from "./project-meta";
+import { ProjectLink, ProjectMeta, ProjectStatus } from "./project-meta";
 import { Zone } from "./zone";
 
 export function Work() {
-  const [active, setActive] = useState(featured[0].name);
+  const [active, setActive] = useState(featured[0]);
   const list = useRef<HTMLDivElement>(null);
   const hovering = useRef(false);
 
@@ -19,7 +19,10 @@ export function Work() {
       (entries) => {
         if (hovering.current) return;
         const row = entries.find((entry) => entry.isIntersecting)?.target;
-        if (row instanceof HTMLElement && row.dataset.project) setActive(row.dataset.project);
+        if (row instanceof HTMLElement) {
+          const project = featured.find((item) => item.name === row.dataset.project);
+          if (project) setActive(project);
+        }
       },
       { rootMargin: "-45% 0px -45%" },
     );
@@ -28,9 +31,15 @@ export function Work() {
   }, []);
 
   return (
-    <Zone index={2} aside="Tools, extensions, a game, and one site for a friend.">
+    <Zone index={2} aside="Backend systems and voice AI.">
       <div className="index">
-        <div className="index-preview reveal" aria-hidden="true">
+        <ProjectLink
+          project={active}
+          className="index-preview reveal"
+          aria-hidden="true"
+          tabIndex={-1}
+          data-cursor="Open"
+        >
           <div className="index-preview-stage">
             {featured.map(({ image, name }) => (
               <Image
@@ -39,12 +48,12 @@ export function Work() {
                 alt=""
                 fill
                 sizes="(max-width: 900px) 0px, 50vw"
-                data-active={active === name}
+                data-active={active.name === name}
               />
             ))}
           </div>
-          <span className="index-preview-tag mono">{active}</span>
-        </div>
+          <span className="index-preview-tag mono">{active.name}</span>
+        </ProjectLink>
         <div
           ref={list}
           className="index-list"
@@ -61,21 +70,26 @@ export function Work() {
               key={project.name}
               style={delay(index * 60)}
               data-project={project.name}
-              data-active={active === project.name}
-              onMouseEnter={() => setActive(project.name)}
-              onFocus={() => setActive(project.name)}
+              data-active={active === project}
+              onMouseEnter={() => setActive(project)}
+              onFocus={() => setActive(project)}
             >
-              <div className="index-row-media" aria-hidden="true">
-                <Image src={project.image} alt="" fill sizes="(max-width: 900px) 100vw, 0px" />
-              </div>
+              <ProjectLink project={project} className="index-row-media" tabIndex={-1}>
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 0px"
+                />
+              </ProjectLink>
               <span className="index-row-number">{numberLabel(index + 1)}</span>
               <h3 className="index-row-title">
-                <a href={project.url} {...newTab} data-cursor="Open">
+                <ProjectLink project={project} data-cursor="Open">
                   {project.name}
-                </a>
-                {project.inDevelopment && <span className="status">In development</span>}
+                </ProjectLink>
+                <ProjectStatus project={project} />
               </h3>
-              <p className="index-row-desc">{project.summary ?? project.description}</p>
+              <p className="index-row-desc">{project.summary}</p>
               <ProjectMeta project={project} compact />
             </article>
           ))}
