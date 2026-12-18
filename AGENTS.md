@@ -16,16 +16,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Agent skills
+## Portfolio
 
-### Issue tracker
-
-Track issues and specs in GitHub Issues for `naufalahmadfauz/portofolio`. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Use the five default triage labels. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-This portfolio uses a single-context layout. Before exploring, read `docs/agents/domain.md`.
+- Before exploring the codebase, read [domain docs](docs/agents/domain.md).
+- Track issues and specs in [GitHub Issues](docs/agents/issue-tracker.md). For triage, use the [label map](docs/agents/triage-labels.md).
+- For Surface sky edits or cloud animation bugs, follow the [mist and motion checks](docs/agents/sky-motion.md).
+- For static previews, publishing, or deployment verification, follow the [GitHub Pages checklist](docs/agents/publishing.md).
+- Keep raw screenshots, reference captures, HAR files, and résumés local in `ref/`. Confirm Git ignores the path before saving.
