@@ -3,7 +3,6 @@
 export function MorningHaze() {
   return (
     <div className="winter-landscape alpenglow morning-haze" aria-hidden="true">
-      <i className="winter-sun" />
       <svg viewBox="0 0 1600 560" preserveAspectRatio="none">
         <defs>
           <linearGradient id="hazy-ridge" x2="0" y2="1">

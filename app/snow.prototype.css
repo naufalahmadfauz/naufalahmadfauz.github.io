@@ -234,7 +234,7 @@
   left: 59%;
 }
 
-/* Clip the wide ridge at the viewport, leaving the glow above the sun intact. */
+/* Clip the wide ridge at the viewport while letting the mist extend above it. */
 [data-winter="A"] #contact {
   overflow-x: clip;
 }
@@ -252,10 +252,6 @@
     background: url("./styles/coastal-mist.avif") center / 100% 100% no-repeat;
     mask-image: linear-gradient(to right, transparent 12%, black 62%);
   }
-}
-
-.morning-haze .winter-sun {
-  opacity: .82;
 }
 
 .morning-haze svg {
