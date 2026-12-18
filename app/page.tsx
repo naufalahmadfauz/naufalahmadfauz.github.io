@@ -8,6 +8,7 @@ import { Portrait, Sky } from "./components/media";
 import { SiteLink } from "./components/navigation";
 import { Signal } from "./components/signal";
 import { Work } from "./components/work";
+import { SnowPrototype } from "./snow.prototype";
 
 export const viewport = { colorScheme: "light", themeColor: "#55b5f8" };
 
@@ -134,7 +135,13 @@ export default function Home() {
       <Who />
       <Work />
       <Signal />
-      <Contact />
+      {process.env.NODE_ENV === "production" ? (
+        <Contact />
+      ) : (
+        <SnowPrototype>
+          <Contact />
+        </SnowPrototype>
+      )}
     </main>
   );
 }

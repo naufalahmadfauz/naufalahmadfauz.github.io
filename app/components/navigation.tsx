@@ -115,7 +115,7 @@ export function Navigation({ children }: { children: ReactNode }) {
             behavior: matchMedia(reducedMotion).matches ? "instant" : "smooth",
           });
         }
-        history.replaceState(null, "", id === "top" ? location.pathname : `#${id}`);
+        history.replaceState(null, "", id === "top" ? location.pathname + location.search : `#${id}`);
       });
     },
     [pathname, router],

@@ -6,6 +6,12 @@ const basePath = pagesUrl ? new URL(pagesUrl).pathname.replace(/\/$/, "") : "";
 
 const config: NextConfig = {
   devIndicators: false,
+  allowedDevOrigins: [
+    "127.0.0.1",
+    ...(process.env.CODESPACE_NAME
+      ? [`${process.env.CODESPACE_NAME}-${process.env.PORT || 3000}.app.github.dev`]
+      : []),
+  ],
   output: pagesUrl ? "export" : undefined,
   trailingSlash: Boolean(pagesUrl),
   basePath,
