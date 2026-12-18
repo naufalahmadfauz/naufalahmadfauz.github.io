@@ -13,7 +13,7 @@ Open [localhost:3000](http://localhost:3000). The site includes `/`, `/projects`
 
 ## GitHub Pages
 
-The root build targets [naufalahmadfauz.github.io](https://naufalahmadfauz.github.io/). Until GitHub renames the repository to `naufalahmadfauz.github.io`, the [project site](https://naufalahmadfauz.github.io/portofolio/) needs a build with `PAGES_URL=https://naufalahmadfauz.github.io/portofolio/`.
+Live site: [naufalahmadfauz.github.io](https://naufalahmadfauz.github.io/). The [Catalog](https://naufalahmadfauz.github.io/projects/) lists all projects.
 
 The editable source lives on `master`. GitHub Pages publishes the root of `gh-pages` whenever that branch is updated. Pushing `master` alone does not change the live site.
 
@@ -32,4 +32,4 @@ The optional **Deploy to GitHub Pages** workflow requires switching **Settings �
 - `app/styles/` — theme, typography, and responsive styles
 - `public/` — sky, avatar, project images, icons, social preview and fonts
 
-This portfolio adapts an existing design. See the [original credits](https://github.com/naufalahmadfauz/portofolio/blob/cd35c9ccde7faac5ad919b2935f4119a47ff533b/README.md#editing), [software license](LICENSE), and [font licenses](public/fonts/).
+This portfolio adapts an existing design. See the [original credits](https://github.com/naufalahmadfauz/naufalahmadfauz.github.io/blob/cd35c9ccde7faac5ad919b2935f4119a47ff533b/README.md#editing), [software license](LICENSE), and [font licenses](public/fonts/).

@@ -15,18 +15,9 @@ Documentation-only changes stay on `master`.
    [export script](../../scripts/build-pages.mjs) generates responsive images
    **after** the page build. Check `out/.nojekyll` and the generated images
    under `out/images/` before copying anything.
-3. For the root site, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory out`
-   and open `http://127.0.0.1:8000/`. For the project site only, mount
-   `out/` at `/portofolio/` and open `http://127.0.0.1:8000/portofolio/`:
-
-   ```sh
-   preview=$(mktemp -d)
-   ln -s "$PWD/out" "$preview/portofolio"
-   python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview"
-   ```
-
-4. Run the [site checks](#site-checks) on the preview.
-   Stop the server and remove any temporary link and directory after checking.
+3. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory out` from
+   the build checkout. Confirm `http://127.0.0.1:8000/` serves the homepage.
+4. Run the [site checks](#site-checks) on the preview. Stop the server.
    For a preview-only request, remove any temporary worktree and finish here.
 
 ## Publish an approved release
