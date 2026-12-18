@@ -35,7 +35,9 @@ export function Atmosphere() {
     const follower = { x: 0, y: 0 };
     let particles: ReturnType<typeof createParticles> = [];
     let originalCount = 0;
-    let snowLine = Infinity;
+    let freckleCount = 0;
+    let clearSky = false;
+    let startY = Infinity;
     let descent = 1;
     let frame = 0;
     let last = performance.now();
@@ -46,20 +48,33 @@ export function Atmosphere() {
       const height = innerHeight + 20;
       const scroll = window.scrollY;
       context.clearRect(0, 0, innerWidth, innerHeight);
-      const count = scroll + height > snowLine ? particles.length : originalCount;
+      const phase = motion ? now / (clearSky ? 3000 : 1800) : 0;
+      let count = originalCount;
+      if (clearSky) count = scroll + height > startY ? freckleCount : 0;
+      else if (scroll + height > startY) count = particles.length;
       for (let i = 0; i < count; i++) {
         const particle = particles[i];
-        const x = particle.x + particle.drift * Math.sin((motion ? now / 1800 : 0) + particle.phase);
+        const x = particle.x + particle.drift * Math.sin(phase + particle.phase);
         const offset = motion ? scroll * particle.parallax : 0;
-        const y = ((((particle.y - offset) % height) + height) % height) - 10;
-        // Prototype: the freckles turn to snow through Stratus, reaching full brightness at Ground.
-        const snow = Math.min(1, Math.max(0, (scroll + y - snowLine) / descent)) ** 0.65;
-        particle.y += (particle.velocity + snow * (9 + 8 * particle.radius)) * delta;
-        if (i >= originalCount && !snow) continue;
+        const float = clearSky ? particle.velocity * Math.cos(phase * 0.8 + particle.phase) : 0;
+        const y = ((((particle.y + float - offset) % height) + height) % height) - 10;
+        const below = scroll + y - startY;
+        if (clearSky && below < 0) continue;
+        const snow = clearSky ? 0 : Math.min(1, Math.max(0, below / descent)) ** 0.65;
+        if (!clearSky) {
+          particle.y += (particle.velocity + snow * (9 + 8 * particle.radius)) * delta;
+          if (i >= originalCount && !snow) continue;
+        }
         const distance = Math.hypot(x - mouse.x, y - mouse.y);
         const glow = Math.max(0, 1 - distance / 180) ** 2;
         const radius = particle.radius * (1 + snow * (i % 13 === 0 ? 1.05 : 0.36)) + glow * 1.6;
-        if (snow) {
+        if (clearSky) {
+          // A few blue flecks stay visible where the sky fades to nearly white.
+          const fade = Math.min(1, below / 48);
+          context.fillStyle = i % 5 === 0 && glow < 0.1
+            ? `rgba(38,116,165,${fade * 0.44})`
+            : `rgba(255,255,249,${fade * Math.min(1, 0.62 + radius * 0.16 + glow)})`;
+        } else if (snow) {
           const base = i < originalCount ? 0.08 + 0.05 * particle.radius : 0;
           const alpha = base + snow * (0.38 + 0.25 * particle.radius - base);
           if (particle.radius > 1.8 || glow) {
@@ -89,14 +104,15 @@ export function Atmosphere() {
     const still = () => {
       if (!motion) draw(0);
     };
-    const measureSnow = () => {
+    const measureParticles = () => {
       const variant = document.documentElement.dataset.winter;
-      const start = document.getElementById("signal");
+      clearSky = variant === "A";
+      const start = document.getElementById(clearSky ? "who" : "signal");
       const end = document.getElementById("contact");
       if (variant && variant !== "D" && start && end) {
-        snowLine = start.getBoundingClientRect().top + window.scrollY;
-        descent = end.getBoundingClientRect().top + window.scrollY - snowLine;
-      } else snowLine = Infinity;
+        startY = start.getBoundingClientRect().top + window.scrollY;
+        descent = end.getBoundingClientRect().top + window.scrollY - startY;
+      } else startY = Infinity;
       still();
     };
     const resize = () => {
@@ -107,6 +123,7 @@ export function Atmosphere() {
       particles = createParticles(innerWidth, innerHeight);
       originalCount = particles.length;
       if (process.env.NODE_ENV !== "production") {
+        freckleCount = Math.min(originalCount * 2, Math.max(68, Math.round(innerWidth * innerHeight / 7000)));
         particles.push(...createParticles(innerWidth, innerHeight), ...createParticles(innerWidth, innerHeight));
       }
       still();
@@ -146,12 +163,12 @@ export function Atmosphere() {
     document.addEventListener("visibilitychange", visibility, { signal });
     preference.addEventListener("change", updateMotion, { signal });
     if (process.env.NODE_ENV !== "production") {
-      const observer = new ResizeObserver(measureSnow);
+      const observer = new ResizeObserver(measureParticles);
       observer.observe(document.body);
       signal.addEventListener("abort", () => observer.disconnect());
-      window.addEventListener("winter-change", measureSnow, { signal });
+      window.addEventListener("winter-change", measureParticles, { signal });
       window.addEventListener("scroll", still, { signal, passive: true });
-      measureSnow();
+      measureParticles();
     }
     if (fine.matches) {
       window.addEventListener("pointermove", move, { signal, passive: true });

@@ -61,7 +61,7 @@
   padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 
-:root[data-winter="A"] {
+:root:is([data-winter="A"], [data-winter="E"]) {
   --dusk: #7dbce3;
   --winter-sky: #90c5e6;
   --winter-floor: #f3faff;
@@ -78,8 +78,8 @@
   --winter-floor: #e5edff;
 }
 
-/* Restore daylight contrast for the two pale scenes, including the fixed controls. */
-:root:is([data-winter="A"], [data-winter="C"]) :is(
+/* Restore daylight contrast for the pale scenes, including the fixed controls. */
+:root:is([data-winter="A"], [data-winter="C"], [data-winter="E"]) :is(
   #signal,
   #contact.layer,
   main ~ .footer,
@@ -87,7 +87,7 @@
   .rail:has([data-dark]),
   .rail [data-dark]
 ),
-:root:is([data-winter="A"], [data-winter="C"]):not(.is-locked):has(#signal:hover, #contact:hover, .header[data-dark]) .cursor {
+:root:is([data-winter="A"], [data-winter="C"], [data-winter="E"]):not(.is-locked):has(#signal:hover, #contact:hover, .header[data-dark]) .cursor {
   --ink: #102846;
   --ink-2: #182f52;
   --ink-3: #213b5c;
@@ -214,8 +214,8 @@
   text-underline-offset: 5px;
 }
 
-/* A — First light: the invitation sits in the sky, the links on the snowbank. */
-[data-winter="A"] #contact::before {
+/* First light: both landscapes share the same colors and placement. */
+:is([data-winter="A"], [data-winter="E"]) #contact::before {
   background:
     radial-gradient(ellipse 46% 31% at 60% 46%, #ffe5c2, #fff0dc88 45%, transparent 100%),
     linear-gradient(var(--winter-sky) 3%, #c9e6f6 40%, #f8f7ef 60%, var(--winter-floor) 80%);
@@ -232,6 +232,34 @@
 .alpenglow .winter-sun {
   top: 27%;
   left: 59%;
+}
+
+/* Clip the wide ridge at the viewport, leaving the glow above the sun intact. */
+[data-winter="A"] #contact {
+  overflow-x: clip;
+}
+
+.morning-haze {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .morning-haze::before {
+    content: "";
+    position: absolute;
+    inset: -12% -14% 54%;
+    opacity: .54;
+    background: url("./styles/coastal-mist.avif") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(to right, transparent 12%, black 62%);
+  }
+}
+
+.morning-haze .winter-sun {
+  opacity: .82;
+}
+
+.morning-haze svg {
+  mask-image: linear-gradient(black 48%, transparent 92%);
 }
 
 .first-light {

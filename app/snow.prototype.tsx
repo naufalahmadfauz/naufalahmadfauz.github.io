@@ -1,6 +1,6 @@
 "use client";
 
-// Throwaway: which of three snowy Ground scenes feels brightest? /?variant=A#contact, D is the original.
+// Throwaway: does First light feel connected to Cirrus? A is the revision, E is the snowy first pass.
 import { ArrowUpRight, Mail } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useLayoutEffect, type ReactNode } from "react";
@@ -8,7 +8,7 @@ import { profile, socials } from "../content/profile";
 import { newTab } from "./components/format";
 import { Layer } from "./components/layer";
 import { PrototypeSwitcher } from "./components/prototype-switcher";
-import { AlpineMorning, Aurora, Cabin } from "./winter-scenes.prototype";
+import { AlpineMorning, Aurora, Cabin, MorningHaze } from "./winter-scenes.prototype";
 import "./snow.prototype.css";
 
 const variants = [
@@ -16,6 +16,7 @@ const variants = [
   { key: "B", name: "Aurora", Scene: NorthernLights },
   { key: "C", name: "Cabin glow", Scene: WinterPost },
   { key: "D", name: "Original", Scene: null },
+  { key: "E", name: "Snowy A", Scene: () => <FirstLight><AlpineMorning /></FirstLight> },
 ];
 const networks = socials.filter(({ name }) => name !== "Email");
 const email = `mailto:${profile.email}`;
@@ -48,11 +49,11 @@ export function SnowPrototype({ children }: { children: ReactNode }) {
   );
 }
 
-export function FirstLight() {
+export function FirstLight({ children = <MorningHaze /> }: { children?: ReactNode }) {
   return (
     <>
       <div className="first-light">
-        <AlpineMorning />
+        {children}
         <h2 className="display" id="contact-title">Welcome to<br /><em className="voice">{profile.city}.</em></h2>
       </div>
       <p className="bank-invite">Have a project in mind? Let’s talk.</p>

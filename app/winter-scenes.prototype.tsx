@@ -1,4 +1,23 @@
-// Decorative scenery for the three Ground experiments. The snow falls on the existing canvas.
+// Decorative scenery for the Ground experiments. The particles use the existing canvas.
+
+export function MorningHaze() {
+  return (
+    <div className="winter-landscape alpenglow morning-haze" aria-hidden="true">
+      <i className="winter-sun" />
+      <svg viewBox="0 0 1600 560" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="hazy-ridge" x2="0" y2="1">
+            <stop stopColor="#72a7c8" stopOpacity=".47" />
+            <stop offset=".55" stopColor="#bddded" stopOpacity=".36" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#hazy-ridge)" d="M0 284Q118 299 167 275T277 259C418 297 453 319 587 311S699 257 810 260Q883 261 957 243C1019 230 1098 214 1132 183Q1154 165 1176 167C1216 166 1247 204 1304 216S1429 268 1487 257L1600 236V560H0Z" />
+        <path fill="url(#hazy-ridge)" d="M0 308C119 265 201 325 337 329S509 378 652 343C777 310 855 334 941 306S1064 302 1147 289C1243 274 1277 237 1337 242S1438 283 1600 214V560H0Z" />
+      </svg>
+    </div>
+  );
+}
 
 function Firs() {
   return (
