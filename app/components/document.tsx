@@ -11,7 +11,7 @@ type DocumentProps = {
 
 export function DocumentPage({ title, label, updated, sections }: DocumentProps) {
   return (
-    <main id="main-content" className="wrap page document" data-depth="4200">
+    <main id="main-content" className="wrap page document" data-altitude="0">
       <aside className="document-side">
         <BackLink />
         <nav aria-label="On this page">

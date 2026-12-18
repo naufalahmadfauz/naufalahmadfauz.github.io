@@ -7,7 +7,6 @@ import { photos, type Photo } from "../../content/photos";
 import { Filters } from "./filters";
 import { delay, numberLabel } from "./format";
 import { reducedMotion, useDialog } from "./navigation";
-import { Zone } from "./zone";
 
 const batchSize = 12;
 const speeds = [-0.03, 0.045, -0.018];
@@ -161,7 +160,8 @@ export function Gallery() {
   );
 
   return (
-    <Zone index={3} aside="Berlin and elsewhere, since 2021." filters={filters}>
+    <section className="wrap layer" aria-label="Photos">
+      {filters}
       <div ref={columns} className="photo-columns">
         {speeds.map((speed, column) => (
           <div className="photo-column" key={speed}>
@@ -197,11 +197,11 @@ export function Gallery() {
       {remaining > 0 && (
         <div className="photos-foot">
           <button type="button" className="button" onClick={() => setLimit(limit + batchSize)}>
-            Surface {Math.min(batchSize, remaining)} more · {remaining} left
+            Show {Math.min(batchSize, remaining)} more · {remaining} left
           </button>
         </div>
       )}
       {selected !== null && <Lightbox images={images} index={selected} onChange={setSelected} />}
-    </Zone>
+    </section>
   );
 }

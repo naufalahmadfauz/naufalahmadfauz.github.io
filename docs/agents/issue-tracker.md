@@ -1,7 +1,8 @@
 # Issue tracker: GitHub
 
 Use `gh` from this checkout. Before creating the first issue in a session, verify
-`gh repo view --json nameWithOwner` returns `naufalahmadfauz/portofolio`.
+`gh api 'repos/{owner}/{repo}' --jq .id` returns `1470065220`. This identifies
+the portfolio before and after the GitHub Pages repository rename.
 If it differs, confirm the target with the user.
 
 ## Conventions

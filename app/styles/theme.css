@@ -1,11 +1,11 @@
 :root {
-  --waterline: #b9f5ee;
-  --sunlight: #8be7ef;
+  --horizon: #b9f5ee;
+  --aqua: #8be7ef;
   --work-top: #76cdf4;
   --work-bottom: #64beee;
   --dusk: #2177a8;
-  --midnight: #0b2546;
-  --abyss: lab(0.297123% 0.0455901 -0.852048);
+  --stratus: #0b2546;
+  --ground: lab(0.297123% 0.0455901 -0.852048);
   --cream: lab(93.0876% 0.35277 4.58177);
   --font-display: var(--bricolage), "Helvetica Neue", Arial, sans-serif;
   --font-voice: var(--fraunces), Georgia, "Times New Roman", serif;
@@ -13,7 +13,7 @@
   --gutter: clamp(20px, 4.5vw, 72px);
   --rail: 0px;
   --header-h: 64px;
-  --zone-padding: clamp(96px, 14vh, 180px);
+  --layer-padding: clamp(96px, 14vh, 180px);
   --measure: 62ch;
   --ease-out: cubic-bezier(0.22, 0.8, 0.2, 1);
   --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
@@ -22,17 +22,16 @@
   --dur-slow: 0.9s;
 }
 
-/* The deep Zones, overlays and fixed controls can share a viewport with daylight. */
+/* Night layers and fixed controls can share a viewport with daylight. */
 :root,
-.signal,
-#photos,
-#void,
-main:has(#void) ~ .footer,
+#signal,
+#contact.layer,
+main:has(#contact.layer) ~ .footer,
 .menu,
 .header:has([aria-expanded="true"]),
 .is-locked .cursor,
-:root:has(.signal:hover, #photos:hover, #void:hover, .header[data-deep]) .cursor,
-[data-deep],
+:root:has(#signal:hover, #contact.layer:hover, .header[data-dark]) .cursor,
+[data-dark],
 .lightbox {
   --ink: var(--cream);
   --ink-2: #f5f1e8cc;
@@ -51,7 +50,7 @@ main:has(#void) ~ .footer,
   color: var(--ink);
 }
 
-:root:has(#surface, .catalog) {
+:root:has(#home, .catalog) {
   --ink: #061b32;
   --ink-2: #061b32e8;
   --ink-3: #061b32d6;
@@ -62,7 +61,7 @@ main:has(#void) ~ .footer,
   --lume-ink: #f2fffd;
   --ember: #5d2009;
   --shade: #91d7f7;
-  background: var(--waterline);
+  background: var(--horizon);
   color-scheme: light;
 }
 

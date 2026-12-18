@@ -1,14 +1,14 @@
-# Surface sky motion
+# Cirrus sky motion
 
-Keep the sky sunny as it fades into the Waterline. On desktop, the clouds
+Keep the sky sunny as it fades into the Horizon. On desktop, the clouds
 should visibly change shape within a few seconds, even with the pointer still.
 
 [Sky](../../app/components/media.tsx) supplies the still image. The
-[Surface styles](../../app/styles/home.css) move two layers of mist at different
+[Cirrus styles](../../app/styles/home.css) move two layers of mist at different
 speeds over it. Each layer travels one full tile per loop. Preserve that distance
 when resizing the texture so the mist wraps without a jump.
 
-## Verify the Surface
+## Verify Cirrus
 
 1. Follow the browser setup in the [test header](../../scripts/test-sky-motion.cjs).
    Set `home` to the homepage URL including its base path, without a fragment

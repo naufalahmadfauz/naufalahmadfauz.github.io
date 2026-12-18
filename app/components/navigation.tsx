@@ -20,6 +20,12 @@ import {
 export const finePointer = "(pointer: fine) and (hover: hover)";
 export const reducedMotion = "(prefers-reduced-motion: reduce)";
 
+const oldBookmarks = new Map([
+  ["#surface", "#home"],
+  ["#photos", "#signal"],
+  ["#void", "#contact"],
+]);
+
 const NavigationContext = createContext<{
   navigate: (href: string) => void;
   lock: (locked: boolean) => void;
@@ -96,16 +102,19 @@ export function Navigation({ children }: { children: ReactNode }) {
         return;
       }
 
-      // Let an open menu release its scroll lock before starting the dive.
+      // Let an open menu release its scroll lock before starting the descent.
       requestAnimationFrame(() => {
         const id = hash || "top";
         const target = document.getElementById(id);
         if (!target) return;
-        if (scroller.current) scroller.current.scrollTo(target, { duration: 1.4 });
-        else
+        if (scroller.current) {
+          const offset = -parseFloat(getComputedStyle(target).scrollMarginTop);
+          scroller.current.scrollTo(target, { duration: 1.4, offset });
+        } else {
           target.scrollIntoView({
             behavior: matchMedia(reducedMotion).matches ? "instant" : "smooth",
           });
+        }
         history.replaceState(null, "", id === "top" ? location.pathname : `#${id}`);
       });
     },
@@ -113,13 +122,20 @@ export function Navigation({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
+    const restore = () => {
+      const alias = pathname === "/" && oldBookmarks.get(location.hash);
+      if (alias) history.replaceState(history.state, "", alias);
       const target = document.getElementById(location.hash.slice(1));
       if (target) target.scrollIntoView({ behavior: "instant" });
       else if (destination.current) window.scrollTo({ top: 0, behavior: "instant" });
       scroller.current?.resize();
-    }, 40);
-    return () => clearTimeout(timer);
+    };
+    const timer = window.setTimeout(restore, 40);
+    window.addEventListener("hashchange", restore);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("hashchange", restore);
+    };
   }, [pathname]);
 
   useEffect(() => {

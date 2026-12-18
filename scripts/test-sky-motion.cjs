@@ -7,7 +7,7 @@ const sharp = require("sharp");
 
 const url = process.argv[2] ?? "http://localhost:3000/";
 const viewport = { width: 1440, height: 900 };
-// The large cloud between the Surface title and the Depth markers.
+// The large cloud between the Cirrus title and the Altitude markers.
 const clip = { x: 850, y: 140, width: 425, height: 260 };
 
 async function frame(page, ms) {
@@ -39,7 +39,7 @@ function checkClouds(before, after) {
   let residual = motion;
   for (let dx = -margin; dx <= margin; dx++) residual = Math.min(residual, changed(dx));
   console.log(`Changed in 2.5s: ${motion.toFixed(2)}%; after alignment: ${residual.toFixed(2)}%`);
-  assert.ok(motion >= 5, "Expected visible cloud motion at the Surface");
+  assert.ok(motion >= 5, "Expected visible cloud motion at Cirrus");
   assert.ok(residual >= 2, "Expected the clouds to change shape as they drift");
 }
 

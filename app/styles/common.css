@@ -1,6 +1,6 @@
-/* Document, skip link and water */
+/* Document, skip link and sky */
 html {
-  background: var(--abyss);
+  background: var(--ground);
   font-family: var(--font-display);
   font-optical-sizing: auto;
   -webkit-text-size-adjust: 100%;
@@ -97,20 +97,20 @@ ul {
   transform: none;
 }
 
-.water {
-  --water: color-mix(in oklab, var(--midnight), #010207 var(--night, 100%));
+.night-sky {
+  --sky-color: color-mix(in oklab, var(--stratus), #010207 var(--night, 100%));
   z-index: -2;
   background: linear-gradient(
     180deg,
-    var(--water) 10%,
-    color-mix(in oklab, var(--water) 76%, var(--abyss))
+    var(--sky-color) 10%,
+    color-mix(in oklab, var(--sky-color) 76%, var(--ground))
   );
   position: fixed;
   inset: 0;
   pointer-events: none;
 }
 
-:root:has(.catalog) .water {
+:root:has(.catalog) .night-sky {
   background: linear-gradient(var(--work-top), var(--work-bottom));
 }
 
@@ -199,18 +199,18 @@ ul {
   color: var(--lume);
 }
 
-/* Zone layout */
+/* Layer layout */
 .wrap {
   padding-inline: var(--gutter) calc(var(--gutter) + var(--rail));
 }
 
-.zone {
-  scroll-margin-top: var(--header-h);
-  padding-block: var(--zone-padding);
+/* Padding clears the fixed header at the exact scroll position of each stop. */
+.layer {
+  padding-block: var(--layer-padding);
   position: relative;
 }
 
-.zone-head {
+.layer-head {
   border-bottom: 1px solid var(--line);
   grid-template-columns: 1fr auto;
   align-items: end;
@@ -220,13 +220,13 @@ ul {
   display: grid;
 }
 
-.zone-index {
+.layer-index {
   flex-wrap: wrap;
   gap: 8px 20px;
   display: flex;
 }
 
-.zone-index .mono:before {
+.layer-index .mono:before {
   content: "";
   background: var(--lume);
   width: 6px;
@@ -238,21 +238,21 @@ ul {
   display: inline-block;
 }
 
-.zone-title {
+.layer-title {
   margin-top: 18px;
   font-size: clamp(2.6rem, 2rem + 5vw, 7rem);
 }
 
-.zone-aside {
+.layer-aside {
   text-align: right;
   max-width: 28ch;
 }
 
 @media (max-width: 720px) {
-  .zone-head {
+  .layer-head {
     grid-template-columns: 1fr;
   }
-  .zone-aside {
+  .layer-aside {
     text-align: left;
     max-width: none;
   }
@@ -497,7 +497,7 @@ ul {
     animation: none;
     transform: none;
   }
-  .menu-zone {
+  .menu-layer {
     transition-delay: 0s;
   }
   .curtain[data-state] {

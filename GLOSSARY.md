@@ -1,23 +1,26 @@
 # Portfolio
 
-The portfolio presents projects and photography as a dive through the ocean.
+The portfolio presents Naufal’s work on a descent through the clouds above Sumedang.
 
 ## Language
 
-**Zone**:
-One of five stops on the dive: Surface (start), Sunlight (Who), Twilight (Work), Midnight (Photos), and The Void (contact).
+**Layer**:
+One of five stops on the descent: Cirrus (Home), Altocumulus (Who), Cumulus (Work), Stratus (**Signal** and **Kit**), and Ground (Contact).
+_Avoid_: Zone
 
-**Depth**:
-The visitor's position in the dive, measured in metres from the Surface.
+**Altitude**:
+The visitor’s height in metres above Alun-Alun Sumedang, from 12,000 m at Cirrus to 0 m at Ground.
+_Avoid_: Depth
 
-**Waterline**:
-The boundary between the open sky at the Surface and the sunlit water of the Who **Zone**.
+**Horizon**:
+The line between the opening sky at Cirrus and the Altocumulus **Layer**.
+_Avoid_: Waterline
 
 **Catalog**:
-The complete collection of projects. The Work **Zone** features a selection from the **Catalog**.
+The complete collection of projects. The Cumulus **Layer** features a selection from the **Catalog**.
 
 **Signal**:
-The developer's GitHub contributions over twelve months.
+Naufal’s public GitHub contribution activity over the last twelve months.
 
 **Kit**:
 The languages, web technologies, and tools the developer uses.

@@ -135,7 +135,7 @@ export function Atmosphere() {
 
   return (
     <>
-      <div className="water" aria-hidden="true" />
+      <div className="night-sky" aria-hidden="true" />
       <canvas className="snow" ref={canvas} aria-hidden="true" />
       <div className="cursor" ref={cursor} aria-hidden="true">
         <span className="cursor-dot" ref={dot} />

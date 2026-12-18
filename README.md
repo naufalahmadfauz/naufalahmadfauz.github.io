@@ -1,6 +1,6 @@
-# Portfolio
+# Naufal’s portfolio
 
-An editable local recreation of [yivani.dev](https://yivani.dev/), captured December 14, 2026.
+Naufal Ahmad Fauzan’s backend and conversational AI projects, on a descent from Cirrus at 12,000 m to Alun-Alun Sumedang.
 
 ## Run locally
 
@@ -13,11 +13,11 @@ Open [localhost:3000](http://localhost:3000). The site includes `/`, `/projects`
 
 ## GitHub Pages
 
-Live site: [naufalahmadfauz.github.io/portofolio](https://naufalahmadfauz.github.io/portofolio/).
+The root build targets [naufalahmadfauz.github.io](https://naufalahmadfauz.github.io/). Until GitHub renames the repository to `naufalahmadfauz.github.io`, the [project site](https://naufalahmadfauz.github.io/portofolio/) needs a build with `PAGES_URL=https://naufalahmadfauz.github.io/portofolio/`.
 
 The editable source lives on `master`. GitHub Pages publishes the root of `gh-pages` whenever that branch is updated. Pushing `master` alone does not change the live site.
 
-To publish an update, run `npm run build:pages` on `master` with Node.js 24 or later. Replace the published files on `gh-pages` with the contents of `out/`, including `.nojekyll`, and push that branch. The build pre-generates the responsive images and uses `/portofolio/` as its base path. Set `PAGES_URL` before building to target another URL.
+To publish an update, run `npm run build:pages` on `master` with Node.js 24 or later. Replace the published files on `gh-pages` with the contents of `out/`, including `.nojekyll`, and push that branch. The build pre-generates responsive images. The root build also forwards old `/portofolio/` bookmarks. Follow the [publishing checklist](docs/agents/publishing.md) to verify the target and preview the export.
 
 The optional **Deploy to GitHub Pages** workflow requires switching **Settings → Pages → Source** to **GitHub Actions**. In that mode, run the workflow from `master` to build and publish directly.
 
@@ -25,11 +25,11 @@ The optional **Deploy to GitHub Pages** workflow requires switching **Settings �
 
 - `content/profile.ts` — profile, biography, social links, time zone, and tools
 - `content/projects.ts` — catalog and featured order on the homepage
-- `content/photos.ts` — gallery order, captions, and categories
-- `content/activity.json` — local snapshot of the contribution grid
-- `content/zones.ts` — section labels and depths
+- `content/activity.json` — snapshot of [Naufal’s public GitHub calendar](https://github.com/users/naufalahmadfauz/contributions), with daily counts and levels in date order from the first Sunday
+- `content/layers.ts` — Layer names, anchors and Altitude stops
+- `content/photos.ts` and `app/components/gallery.tsx` — inactive gallery, ready for a new collection
 - `app/page.tsx` and `app/components/` — page copy, layout, and interactions
 - `app/styles/` — theme, typography, and responsive styles
-- `public/` — local photos, project images, video, icons, and fonts
+- `public/` — sky, avatar, project images, icons, social preview and fonts
 
-The reference design, styles, copy, and media are from [Yivani](https://yivani.dev/legal#credits). The Berlin clock uses the browser's time. External project, profile, and email links keep their original destinations. Font licenses are in `public/fonts/`.
+This portfolio adapts an existing design. See the [original credits](https://github.com/naufalahmadfauz/portofolio/blob/cd35c9ccde7faac5ad919b2935f4119a47ff533b/README.md#editing), [software license](LICENSE), and [font licenses](public/fonts/).

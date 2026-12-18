@@ -5,9 +5,9 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { featured, projects } from "../../content/projects";
 import { delay, numberLabel } from "./format";
+import { Layer } from "./layer";
 import { SiteLink } from "./navigation";
 import { ProjectLink, ProjectMeta, ProjectStatus } from "./project-meta";
-import { Zone } from "./zone";
 
 export function Work() {
   const [active, setActive] = useState(featured[0]);
@@ -31,7 +31,7 @@ export function Work() {
   }, []);
 
   return (
-    <Zone index={2} aside="Backend systems and voice AI.">
+    <Layer index={2} aside="Backend systems and voice AI.">
       <div className="index">
         <ProjectLink
           project={active}
@@ -101,6 +101,6 @@ export function Work() {
           </div>
         </div>
       </div>
-    </Zone>
+    </Layer>
   );
 }

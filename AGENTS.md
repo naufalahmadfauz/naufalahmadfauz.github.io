@@ -20,6 +20,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 - Before exploring the codebase, read [domain docs](docs/agents/domain.md).
 - Track issues and specs in [GitHub Issues](docs/agents/issue-tracker.md). For triage, use the [label map](docs/agents/triage-labels.md).
-- For Surface sky edits or cloud animation bugs, follow the [mist and motion checks](docs/agents/sky-motion.md).
+- For Cirrus sky edits or cloud animation bugs, follow the [mist and motion checks](docs/agents/sky-motion.md).
 - For static previews, publishing, or deployment verification, follow the [GitHub Pages checklist](docs/agents/publishing.md).
 - Keep raw screenshots, reference captures, HAR files, and résumés local in `ref/`. Confirm Git ignores the path before saving.

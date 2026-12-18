@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
 import activity from "../../content/activity.json";
-import { kit } from "../../content/profile";
+import { kit, profile } from "../../content/profile";
 import { newTab } from "./format";
+import { Layer } from "./layer";
 
 const total = activity.days.reduce((sum, day) => sum + day.count, 0);
 const month = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short" });
 const weekMs = 7 * 24 * 60 * 60 * 1000;
-// The captured cells repeat a date at the daylight-saving boundary.
+const asOf = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
 const months = activity.days
   .filter(({ date }) => date.endsWith("-01"))
   .map(({ date }) => ({
@@ -16,10 +17,18 @@ const months = activity.days
 
 export function Signal() {
   return (
-    <div className="wrap signal">
-      <div className="signal-block reveal" data-depth="800">
+    <Layer index={3} aside={`As of ${asOf.format(new Date(activity.to))}.`}>
+      <SignalGrid />
+    </Layer>
+  );
+}
+
+function SignalGrid() {
+  return (
+    <div className="signal-grid">
+      <div className="signal-block reveal">
         <div className="signal-head">
-          <h3>Signal</h3>
+          <h3>GitHub</h3>
           <span className="mono">
             <b>{total}</b> contributions · last 12 months
           </span>
@@ -38,12 +47,11 @@ export function Signal() {
               ))}
             </div>
             <div className="echo-grid" aria-hidden="true">
-              {activity.days.map(({ date, level, count }, i) => (
+              {activity.days.map(({ date, level, count }) => (
                 <span
                   className="echo-cell"
-                  key={i}
+                  key={date}
                   data-level={level}
-                  data-empty={date > activity.to || undefined}
                   title={`${count} contribution${count === 1 ? "" : "s"} on ${date}`}
                 />
               ))}
@@ -51,7 +59,7 @@ export function Signal() {
           </div>
         </div>
         <div className="signal-foot">
-          <a className="mono link" href="https://github.com/Yivani" {...newTab}>
+          <a className="mono link" href={profile.github} {...newTab}>
             More on GitHub ↗
           </a>
           <span className="echo-legend" aria-hidden="true">
@@ -63,9 +71,9 @@ export function Signal() {
           </span>
         </div>
       </div>
-      <div className="kit-block reveal" data-depth="950">
+      <div className="kit-block reveal">
         <div className="kit-head">
-          <h3>Kit</h3>
+          <h3>Tools</h3>
           <span className="mono">{Object.values(kit).flat().length} on board</span>
         </div>
         <dl className="kit-groups">

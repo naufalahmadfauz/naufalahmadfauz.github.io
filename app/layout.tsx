@@ -34,11 +34,10 @@ const mono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.PAGES_URL ?? `http://localhost:${process.env.PORT ?? 3000}`),
   title: {
-    default: `${profile.name} — Web developer & photographer`,
+    default: `${profile.name} — ${profile.role}`,
     template: `%s | ${profile.name}`,
   },
-  description:
-    "Backend and conversational AI projects, including Muslim 101, MyWorkSpace and Cognigy, alongside street and travel photography.",
+  description: `${profile.fullName}, backend and AI engineer in ${profile.city}, Indonesia. Explore Muslim 101, MyWorkSpace and a voice agent in development with Cognigy.`,
   icons: {
     icon: [
       { url: publicPath("/meta/favicon.ico"), sizes: "any" },
@@ -56,7 +55,7 @@ export const metadata: Metadata = {
         url: "/meta/share.png",
         width: 1200,
         height: 630,
-        alt: "Yivani — Web developer & photographer, Berlin",
+        alt: `${profile.name} — ${profile.role}, ${profile.city}, ${profile.country}`,
       },
     ],
   },
@@ -78,7 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <footer className="wrap footer">
             <p className="mono">
-              Designed and developed by {profile.name} · {profile.city}, {profile.country}
+              {profile.name} · {profile.city}, {profile.country}
             </p>
             <nav aria-label="Legal">
               <SiteLink href="/legal" className="mono">
@@ -89,7 +88,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </SiteLink>
               <span className="mono">© {new Date().getFullYear()}</span>
               <SiteLink href="#top" className="mono">
-                Surface ↑
+                Back to top ↑
               </SiteLink>
             </nav>
           </footer>

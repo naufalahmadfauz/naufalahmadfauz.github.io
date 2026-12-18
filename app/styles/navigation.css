@@ -1,4 +1,4 @@
-/* Header and depth gauge */
+/* Header and altitude gauge */
 .header {
   z-index: 60;
   height: var(--header-h);
@@ -72,7 +72,7 @@
 
 .gauge output {
   text-align: right;
-  min-width: 6.4ch;
+  min-width: 9ch;
   color: var(--ink);
 }
 
@@ -137,14 +137,22 @@
   transform: translateY(-4.25px) rotate(-45deg);
 }
 
-/* Depth rail */
+@media (max-width: 380px) {
+  .gauge {
+    flex-direction: column;
+    align-items: end;
+    gap: 0;
+  }
+}
+
+/* Altitude rail */
 .rail {
   display: none;
 }
 
 @media (min-width: 1024px) {
   .header:before {
-    /* Leave the rail's Surface label outside the header wash. */
+    /* Leave the rail's Cirrus label outside the header wash. */
     mask-image:
       linear-gradient(#000 42%, transparent),
       linear-gradient(
@@ -163,7 +171,7 @@
     position: fixed;
     bottom: 40px;
   }
-  .rail:has(.rail-marker[data-deep]) {
+  .rail:has(.rail-marker[data-dark]) {
     --line: #f5f1e824;
   }
   .rail-track {
@@ -260,7 +268,7 @@
   .rail-stop[data-dusk]::before {
     opacity: 0.3;
   }
-  .rail-stop[data-dusk][data-deep]::before {
+  .rail-stop[data-dusk][data-dark]::before {
     opacity: 0.2;
   }
   .rail-stop[data-dusk],
@@ -275,7 +283,7 @@
   z-index: 58;
   grid-template-rows: var(--header-h) 1fr auto;
   padding-inline: var(--gutter) calc(var(--gutter) + var(--rail));
-  background: var(--abyss);
+  background: var(--ground);
   display: grid;
   position: fixed;
   inset: 0;
@@ -283,7 +291,7 @@
 
 @supports (color: color-mix(in lab, red, red)) {
   .menu {
-    background: color-mix(in oklab, var(--abyss) 92%, transparent);
+    background: color-mix(in oklab, var(--ground) 92%, transparent);
   }
 }
 
@@ -312,12 +320,12 @@
   overflow: auto;
 }
 
-.menu-zones {
+.menu-layers {
   gap: 4px;
   display: grid;
 }
 
-.menu-zone {
+.menu-layer {
   border-bottom: 1px solid var(--line);
   letter-spacing: -0.03em;
   font-variation-settings: "opsz" 96;
@@ -327,7 +335,7 @@
     opacity var(--dur-slow) ease,
     color var(--dur-fast) ease;
   transition-delay: calc(var(--i) * 45ms);
-  grid-template-columns: 5ch 1fr auto;
+  grid-template-columns: 2rem 1fr auto;
   align-items: baseline;
   gap: 20px;
   padding: 10px 0;
@@ -338,20 +346,20 @@
   transform: translateY(24px);
 }
 
-.menu[data-open="true"] .menu-zone {
+.menu[data-open="true"] .menu-layer {
   opacity: 1;
   transform: none;
 }
 
-.menu-zone:hover {
+.menu-layer:hover {
   color: var(--lume);
 }
 
-.menu-zone .mono {
+.menu-layer .mono {
   color: var(--ink-4);
 }
 
-.menu-zone .menu-zone-hint {
+.menu-layer .menu-layer-hint {
   font-family: var(--font-voice);
   letter-spacing: 0;
   color: var(--ink-3);
@@ -389,6 +397,7 @@
   letter-spacing: 0.08em;
   color: var(--ink-4);
   font-size: 0.68rem;
+  overflow-wrap: anywhere;
 }
 
 .menu-foot {
@@ -405,11 +414,12 @@
     align-content: start;
     gap: 32px;
   }
-  .menu-zone {
-    grid-template-columns: 4ch 1fr;
+  .menu-layer {
+    grid-template-columns: 2rem 1fr;
+    gap: 6px 12px;
     font-size: clamp(1.7rem, 1.2rem + 3.6vw, 2.6rem);
   }
-  .menu-zone .menu-zone-hint {
+  .menu-layer .menu-layer-hint {
     grid-column: 2;
   }
   .menu-side {
@@ -424,7 +434,7 @@
 /* Route transitions */
 .curtain {
   z-index: 100;
-  background: var(--abyss);
+  background: var(--ground);
   pointer-events: none;
   will-change: transform;
   position: fixed;
@@ -434,7 +444,7 @@
 
 .curtain:before {
   content: "";
-  background: linear-gradient(180deg, transparent, var(--abyss));
+  background: linear-gradient(180deg, transparent, var(--ground));
   height: 18vh;
   position: absolute;
   top: -18vh;

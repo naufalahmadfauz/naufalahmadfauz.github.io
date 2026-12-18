@@ -1,9 +1,11 @@
 import { profile } from "../../content/profile";
 import { DocumentPage } from "../components/document";
+import { newTab } from "../components/format";
+import { SiteLink } from "../components/navigation";
 
 export const metadata = {
-  title: "Privacy Policy",
-  description: "Privacy policy for yivani.dev.",
+  title: "Privacy policy",
+  description: `How ${profile.name}’s portfolio handles hosting, local preferences and email.`,
 };
 
 const sections = [
@@ -12,34 +14,38 @@ const sections = [
     label: "Introduction",
     body: (
       <p>
-        I, {profile.name}, place great importance on protecting your data and preserving your
-        privacy. This policy informs you about the data processed on this website and explains how I
-        safeguard your rights.
+        You can browse this portfolio without an account. I don’t use analytics scripts, advertising
+        cookies or contact forms. The fonts, GitHub avatar and contribution chart load from the same
+        site as the pages.
       </p>
     ),
   },
   {
     id: "data",
-    label: "Data collected",
-    heading: "Data collected – website",
+    label: "Hosting",
     body: (
-      <>
-        <p>
-          This website does not collect any personal data by default – there is neither a contact
-          form nor any other input fields where you would need to provide data.
-        </p>
-        <ul>
-          <li>
-            <strong>Server log files:</strong> As with most websites, technical information (such as
-            access times, browser versions, etc.) is automatically recorded in an anonymized form to
-            ensure the stability and security of the site.
-          </li>
-          <li>
-            <strong>Analytics:</strong> Anonymous usage data is collected for statistical purposes.
-            No person-related tracking is performed, and no cookies are set for this tracking.
-          </li>
-        </ul>
-      </>
+      <p>
+        GitHub Pages hosts the site. GitHub logs and stores visitors’ IP addresses for security.
+        See the{" "}
+        <a
+          href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          {...newTab}
+        >
+          GitHub Privacy Statement
+        </a>{" "}
+        for details.
+      </p>
+    ),
+  },
+  {
+    id: "storage",
+    label: "Browser storage",
+    body: (
+      <p>
+        When you switch between my avatar and monogram, the site saves your choice in your
+        browser’s local storage under “portrait-mode”. It stays on your device. Clear the site’s
+        data in your browser to reset it.
+      </p>
     ),
   },
   {
@@ -47,20 +53,17 @@ const sections = [
     label: "External links",
     body: (
       <p>
-        My website may contain external links to third-party sites (e.g., social media platforms). I
-        am not responsible for the data protection practices or content of these sites.
+        When you follow a link to another website, its privacy policy applies. Email links open
+        your email app. If you send a message, I receive your email address and what you include.
       </p>
     ),
   },
   {
     id: "copyright",
-    label: "Copyright",
-    heading: "Content & copyright",
+    label: "Site content",
     body: (
       <p>
-        All content on this website – including texts, images, graphics, and other media – is
-        copyright protected. Any unauthorized use, reproduction, or distribution of this content is
-        prohibited. I reserve all rights to my content.
+        For credits and licenses, see the <SiteLink href="/legal#credits">legal notice</SiteLink>.
       </p>
     ),
   },
@@ -68,17 +71,10 @@ const sections = [
     id: "contact",
     label: "Contact",
     body: (
-      <>
-        <p>
-          If you have any questions regarding data protection or the use of content, please contact
-          me at:
-        </p>
-        <address>
-          {profile.name}
-          <br />
-          Email: <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        </address>
-      </>
+      <p>
+        For privacy questions, email {profile.name} at{" "}
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+      </p>
     ),
   },
 ];
@@ -87,8 +83,8 @@ export default function PrivacyPage() {
   return (
     <DocumentPage
       title="Privacy policy"
-      label="Datenschutz"
-      updated="Last updated: Apr 6, 2026"
+      label="Portfolio"
+      updated="Last updated: 18 Dec 2026"
       sections={sections}
     />
   );

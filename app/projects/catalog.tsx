@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { layers } from "../../content/layers";
 import { projects } from "../../content/projects";
 import { BackLink } from "../components/back-link";
 import { Filters } from "../components/filters";
@@ -12,7 +13,7 @@ export function Catalog() {
   const [category, setCategory] = useState("All");
   const entries = projects.filter((project) => category === "All" || project.category === category);
   return (
-    <main id="main-content" className="wrap page" data-depth="600">
+    <main id="main-content" className="wrap page" data-altitude={layers[2].altitude}>
       <div className="page-head">
         <BackLink />
         <h1 className="display page-title">
