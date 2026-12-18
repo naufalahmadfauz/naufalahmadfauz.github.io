@@ -4,6 +4,7 @@ export const profile = {
   name: "Naufal",
   fullName: "Naufal Ahmad Fauzan",
   role: "Backend & AI engineer",
+  availability: "Open for work",
   email: "naufalahmadfauz@gmail.com",
   github: "https://github.com/naufalahmadfauz",
   city: "Sumedang",

@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { formatAltitude, layers } from "../content/layers";
+import { layers } from "../content/layers";
 import { profile, socials } from "../content/profile";
 import { projects } from "../content/projects";
 import { delay, newTab } from "./components/format";
@@ -12,20 +12,12 @@ import { Work } from "./components/work";
 export const viewport = { colorScheme: "light", themeColor: "#55b5f8" };
 
 function Cirrus() {
-  const { id, name, altitude } = layers[0];
+  const { id, altitude } = layers[0];
   return (
     <section id={id} className="wrap cirrus" data-altitude={altitude} aria-labelledby="home-title">
       <Sky />
-      <p className="cirrus-meta">
-        <span className="mono reveal is-in" style={delay(400)}>
-          <b>00</b> {name} · {formatAltitude(altitude)}
-        </span>
-        <span className="mono reveal is-in" style={delay(520)}>
-          {profile.city}, {profile.country} · {profile.coordinates}
-        </span>
-        <span className="mono reveal is-in" style={delay(640)}>
-          <b>{profile.role}</b>
-        </span>
+      <p className="cirrus-meta mono reveal is-in" style={delay(400)}>
+        <b>{profile.availability}</b>
       </p>
       <div className="cirrus-body">
         <h1 id="home-title" className="display cirrus-title">

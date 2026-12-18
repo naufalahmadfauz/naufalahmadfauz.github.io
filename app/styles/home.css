@@ -91,10 +91,7 @@
 }
 
 .cirrus-meta {
-  flex-wrap: wrap;
-  gap: 8px 28px;
   padding-top: clamp(8px, 3vh, 32px);
-  display: flex;
 }
 
 .cirrus-body {
