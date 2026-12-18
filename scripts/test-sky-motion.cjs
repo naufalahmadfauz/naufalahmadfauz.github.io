@@ -43,23 +43,38 @@ function checkClouds(before, after) {
   assert.ok(residual >= 2, "Expected the clouds to change shape as they drift");
 }
 
+async function checkSky(browser, hasTouch) {
+  const page = await browser.newPage({ viewport, hasTouch, reducedMotion: "no-preference" });
+  await page.goto(url);
+  const hover = await page.evaluate(() => matchMedia("(hover: hover)").matches);
+  assert.equal(hover, !hasTouch, "Unexpected hover capability in the test browser");
+  const mode = hover ? "hover: hover" : "hover: none";
+  const sky = page.locator(".sky");
+  const states = () =>
+    sky.evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.playState));
+  const running = await states();
+  assert.ok(running.length && running.every((s) => s === "running"), `Sky motion stopped (${mode})`);
+  console.log(`Wide screen (${mode})`);
+  checkClouds(await frame(page, 0), await frame(page, 2500));
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.deepEqual(await states(), [], "Reduced motion should keep the sky still");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.deepEqual(await states(), running, "Motion should resume without a reload");
+  await page.setViewportSize({ width: 860, height: 844 });
+  assert.deepEqual(await states(), [], "The sky should be still at 860px");
+  await page.setViewportSize({ width: 861, height: 844 });
+  assert.deepEqual(await states(), running, "The sky should move at 861px");
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.deepEqual(await states(), [], "Mobile should keep the sky still");
+  await page.close();
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   try {
-    const page = await browser.newPage({ viewport, reducedMotion: "no-preference" });
-    await page.goto(url);
-    const sky = page.locator(".sky");
-    const states = () =>
-      sky.evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.playState));
-    const desktop = await states();
-    assert.ok(desktop.length && desktop.every((state) => state === "running"), "Sky motion stopped");
-    checkClouds(await frame(page, 0), await frame(page, 2500));
-
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    assert.deepEqual(await states(), [], "Reduced motion should keep the sky still");
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    assert.deepEqual(await states(), [], "Mobile should keep the sky still");
+    await checkSky(browser, false);
+    await checkSky(browser, true);
   } finally {
     await browser.close();
   }

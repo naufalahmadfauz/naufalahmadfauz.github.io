@@ -1,7 +1,7 @@
 # Cirrus sky motion
 
-Keep the sky sunny as it fades into the Horizon. On desktop, the clouds
-should visibly change shape within a few seconds, even with the pointer still.
+Keep the sky sunny as it fades into the Horizon. When motion is enabled, the
+clouds should visibly change shape within a few seconds without pointer input.
 
 [Sky](../../app/components/media.tsx) supplies the still image. The
 [Cirrus styles](../../app/styles/home.css) move two layers of mist at different
@@ -22,10 +22,10 @@ when resizing the texture so the mist wraps without a jump.
 
 | Conditions | Expected sky | Mist downloads |
 | --- | --- | --- |
-| 861px or wider, hover available, no motion preference | Drifting, lifting wisps | One shared texture |
+| 861px or wider, `hover: hover`, no motion preference | Drifting, lifting wisps | One shared texture |
+| 861px or wider, `hover: none`, no motion preference | Drifting, lifting wisps | One shared texture |
 | 860px or narrower | Still | None |
-| Wide screen with `hover: none` | Still | None |
 | Reduced motion at any width | Still | None |
 
-Switch reduced motion on and off on a wide, hover-capable screen. Motion
+Switch reduced motion on and off in both wide-screen cases. Motion
 should stop and resume without a reload.
