@@ -33,7 +33,32 @@
 
 @media (min-width: 861px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .sky img {
-    animation: cloud-drift 48s ease-in-out infinite alternate -12s;
+    animation: cloud-drift 24s ease-in-out infinite alternate -8s;
+  }
+
+  /* Two copies of the seamless mist travel one tile per loop. The nearer
+     wisps move faster and lift independently of the distant clouds. */
+  .sky::before,
+  .sky::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 200%;
+    height: 56%;
+    top: -5%;
+    left: 0;
+    background: url("./coastal-mist.avif") repeat-x 0 0 / 50% 100%;
+    transform-origin: 50% 80%;
+    animation:
+      mist-drift 58s linear -38s infinite,
+      mist-lift 8s ease-in-out -5s infinite alternate;
+  }
+
+  .sky::after {
+    top: 9%;
+    height: 44%;
+    animation-duration: 31s, 6s;
+    animation-delay: -4s, -1s;
   }
 }
 
@@ -43,6 +68,23 @@
   }
   to {
     transform: translateX(4%) scale(1.1);
+  }
+}
+
+@keyframes mist-drift {
+  from {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes mist-lift {
+  from {
+    opacity: 0.32;
+    scale: 1 0.86;
+  }
+  to {
+    opacity: 0.65;
+    scale: 1 1.09;
   }
 }
 
