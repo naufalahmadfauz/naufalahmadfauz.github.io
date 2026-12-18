@@ -31,7 +31,7 @@
   }
 }
 
-@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .sky img {
     animation: cloud-drift 24s ease-in-out infinite alternate -8s;
   }
@@ -44,6 +44,8 @@
     position: absolute;
     z-index: 1;
     width: 200%;
+    /* In portrait, widen each mist tile up to two screen widths to avoid vertical streaks. */
+    min-width: min(175svh, 400%);
     height: 56%;
     top: -5%;
     left: 0;

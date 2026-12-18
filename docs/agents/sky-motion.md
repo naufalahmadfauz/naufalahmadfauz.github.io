@@ -13,19 +13,18 @@ when resizing the texture so the mist wraps without a jump.
 1. Follow the browser setup in the [test header](../../scripts/test-sky-motion.cjs).
    Set `home` to the homepage URL including its base path, without a fragment
    such as `#work`. From the project root, run `node scripts/test-sky-motion.cjs "$home"`.
-2. Require a zero exit status. The test compares the same cloud 2.5 seconds
-   apart. A single sliding image once passed a transform check but showed **0%
-   change after horizontal alignment**. If the layout moves, check that the
-   sampled area still contains clouds clear of text and controls.
+2. Require a zero exit status. The test compares clouds 2.5 seconds apart on
+   mobile and desktop. A single sliding image once passed a transform check
+   but showed **0% change after horizontal alignment**. If the layout moves,
+   check that the sampled areas still contain clouds clear of text and controls.
 3. With the browser cache disabled, load each case below in a fresh tab.
    Check the sky itself and the `coastal-mist` requests in the network panel.
 
 | Conditions | Expected sky | Mist downloads |
 | --- | --- | --- |
-| 861px or wider, `hover: hover`, no motion preference | Drifting, lifting wisps | One shared texture |
-| 861px or wider, `hover: none`, no motion preference | Drifting, lifting wisps | One shared texture |
-| 860px or narrower | Still | None |
+| Phone in portrait or landscape, no motion preference | Drifting, lifting wisps | One shared texture |
+| Desktop with or without hover, no motion preference | Drifting, lifting wisps | One shared texture |
 | Reduced motion at any width | Still | None |
 
-Switch reduced motion on and off in both wide-screen cases. Motion
+Switch reduced motion on and off on mobile and desktop. Motion
 should stop and resume without a reload.
