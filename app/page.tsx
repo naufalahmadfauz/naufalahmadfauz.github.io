@@ -92,37 +92,48 @@ function Who() {
   );
 }
 
+function GroundRidges() {
+  return (
+    <div className="ground-ridges" aria-hidden="true">
+      <svg viewBox="0 0 1600 560" preserveAspectRatio="none" fill="url(#ridge-haze)">
+        <defs>
+          <linearGradient id="ridge-haze" x2="0" y2="1">
+            <stop stopColor="#72a7c8" stopOpacity=".47" />
+            <stop offset=".55" stopColor="#bddded" stopOpacity=".36" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0 284Q118 299 167 275T277 259C418 297 453 319 587 311S699 257 810 260Q883 261 957 243C1019 230 1098 214 1132 183Q1154 165 1176 167C1216 166 1247 204 1304 216S1429 268 1487 257L1600 236V560H0Z" />
+        <path d="M0 308C119 265 201 325 337 329S509 378 652 343C777 310 855 334 941 306S1064 302 1147 289C1243 274 1277 237 1337 242S1438 283 1600 214V560H0Z" />
+      </svg>
+    </div>
+  );
+}
+
 function Contact() {
+  const networks = socials.filter(({ href }) => href.startsWith("https:"));
   return (
     <Layer index={4} aside={`Alun-Alun ${profile.city} · ${profile.country}`}>
-      <p className="voice contact-text reveal">
-        Have a project in mind? Let’s talk.
-      </p>
-      <h2 id="contact-title" className="display contact-title reveal" style={delay(80)}>
+      <GroundRidges />
+      <h2 id="contact-title" className="display contact-title">
         Welcome to
         <br />
-        {profile.city}.
+        <em className="voice">{profile.city}.</em>
       </h2>
-      <a
-        href={`mailto:${profile.email}`}
-        className="contact-email reveal"
-        style={delay(160)}
-        data-cursor="Write"
-      >
-        {profile.email}
-      </a>
-      <nav className="socials reveal" aria-label="Elsewhere" style={delay(220)}>
-        {socials.map(({ name, handle, href, icon: Icon }) => (
-          <a key={name} href={href} {...(href.startsWith("https:") ? newTab : {})}>
-            <span>
-              <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+      <p className="contact-text">Have a project in mind? Let’s talk.</p>
+      <div className="contact-links">
+        <a href={`mailto:${profile.email}`} className="contact-email" data-cursor="Write">
+          {profile.email} <ArrowUpRight aria-hidden="true" />
+        </a>
+        <nav className="socials" aria-label="Elsewhere">
+          {networks.map(({ name, handle, href, icon: Icon }) => (
+            <a key={name} href={href} title={handle} {...newTab}>
+              <Icon size={17} aria-hidden="true" />
               {name}
-            </span>
-            <span className="mono">{handle}</span>
-            <ArrowUpRight size={16} strokeWidth={1.5} className="arrow" aria-hidden="true" />
-          </a>
-        ))}
-      </nav>
+            </a>
+          ))}
+        </nav>
+      </div>
     </Layer>
   );
 }

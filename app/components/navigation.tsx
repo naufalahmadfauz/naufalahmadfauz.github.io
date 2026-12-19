@@ -75,12 +75,21 @@ export function Navigation({ children }: { children: ReactNode }) {
   useReveals();
 
   useEffect(() => {
-    if (matchMedia(reducedMotion).matches || !matchMedia(finePointer).matches) return;
-    const lenis = new Lenis({ lerp: 0.11, autoRaf: true, smoothWheel: true });
-    scroller.current = lenis;
+    if (!matchMedia(finePointer).matches) return;
+    const preference = matchMedia(reducedMotion);
+    const update = () => {
+      scroller.current?.destroy();
+      scroller.current = preference.matches
+        ? null
+        : new Lenis({ lerp: 0.11, autoRaf: true, smoothWheel: true });
+      if (document.documentElement.classList.contains("is-locked")) scroller.current?.stop();
+    };
+    update();
+    preference.addEventListener("change", update);
     return () => {
+      preference.removeEventListener("change", update);
+      scroller.current?.destroy();
       scroller.current = null;
-      lenis.destroy();
     };
   }, []);
 

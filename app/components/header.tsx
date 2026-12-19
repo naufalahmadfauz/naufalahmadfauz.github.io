@@ -9,19 +9,6 @@ import { SiteLink, useDialog } from "./navigation";
 
 // Give the low clouds enough room for their labels on the rail.
 const railPosition = (altitude: number) => 1 - Math.sqrt(altitude / layers[0].altitude);
-const stratus = layers[3].altitude;
-
-// The fixed controls cross dusk at different times. Measure their positions
-// together with the stops so scrolling doesn't require a layout read per label.
-function measureDusk(track: HTMLSpanElement | null) {
-  const signal = document.querySelector("#signal");
-  const top = signal ? signal.getBoundingClientRect().top + window.scrollY : Infinity;
-  const controls = Array.from(document.querySelectorAll(".header, .rail-stop"), (element) => {
-    const rect = element.getBoundingClientRect();
-    return { element, y: rect.top + rect.height / 2 };
-  });
-  return { top, controls, rail: track?.getBoundingClientRect() };
-}
 
 function measureStops() {
   const bottom = document.documentElement.scrollHeight - innerHeight;
@@ -54,25 +41,17 @@ function useAltitude(pathname: string) {
 
   useEffect(() => {
     let stops = measureStops();
-    let dusk = measureDusk(track.current);
+    let railHeight = track.current?.clientHeight ?? 0;
     let frame = 0;
     const paint = () => {
       frame = 0;
       const scroll = window.scrollY;
       const altitude = altitudeAt(Math.round(scroll), stops);
-      const boundary = dusk.top - scroll;
-      const offset = railPosition(altitude) * (dusk.rail?.height ?? 0);
       if (marker.current) {
+        const offset = railPosition(altitude) * railHeight;
         marker.current.style.transform = `translateY(${offset.toFixed(1)}px)`;
-        marker.current.toggleAttribute("data-dark", (dusk.rail?.top ?? 0) + offset >= boundary);
       }
       if (output.current) output.current.value = formatAltitude(altitude);
-      const night = Math.max(0, 1 - altitude / stratus);
-      document.documentElement.style.setProperty("--night", `${(night * 100).toFixed(2)}%`);
-      for (const { element, y } of dusk.controls) {
-        element.toggleAttribute("data-dark", y >= boundary);
-        element.toggleAttribute("data-dusk", Math.abs(y - boundary) < 96);
-      }
       setScrolled(scroll > 24);
       setActive(layers.findLast((layer) => altitude <= layer.altitude)?.id ?? layers[0].id);
     };
@@ -81,7 +60,7 @@ function useAltitude(pathname: string) {
     };
     const measure = () => {
       stops = measureStops();
-      dusk = measureDusk(track.current);
+      railHeight = track.current?.clientHeight ?? 0;
       update();
     };
     const resize = new ResizeObserver(measure);
@@ -129,6 +108,7 @@ export function Header() {
       : 0;
   const hrefFor = (id: string) => `${home ? "" : "/"}#${id}`;
   const { active, scrolled, output, track, marker } = useAltitude(pathname);
+  const nearGround = home && (active === "signal" || active === "contact");
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -140,7 +120,10 @@ export function Header() {
 
   return (
     <>
-      <header className={`header${scrolled ? " is-scrolled" : ""}`}>
+      <header
+        className={`header${scrolled ? " is-scrolled" : ""}`}
+        data-near-ground={nearGround || undefined}
+      >
         <SiteLink
           href="/"
           className="wordmark"
@@ -239,7 +222,7 @@ export function Header() {
           </p>
         </div>
       </div>
-      <nav className="rail" aria-label="Altitude">
+      <nav className="rail" aria-label="Altitude" data-near-ground={nearGround || undefined}>
         <span ref={track} className="rail-track" aria-hidden="true" />
         <span className="rail-ticks" aria-hidden="true" />
         <span ref={marker} className="rail-marker" aria-hidden="true" />

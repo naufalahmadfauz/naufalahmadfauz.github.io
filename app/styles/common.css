@@ -1,6 +1,6 @@
 /* Document, skip link and sky */
 html {
-  background: var(--ground);
+  background: var(--night);
   font-family: var(--font-display);
   font-optical-sizing: auto;
   -webkit-text-size-adjust: 100%;
@@ -97,24 +97,19 @@ ul {
   transform: none;
 }
 
-.night-sky {
-  --sky-color: color-mix(in oklab, var(--stratus), #010207 var(--night, 100%));
+.page-sky {
   z-index: -2;
-  background: linear-gradient(
-    180deg,
-    var(--sky-color) 10%,
-    color-mix(in oklab, var(--sky-color) 76%, var(--ground))
-  );
+  background: linear-gradient(#010207 10%, color-mix(in oklab, #010207 76%, var(--night)));
   position: fixed;
   inset: 0;
   pointer-events: none;
 }
 
-:root:has(.catalog) .night-sky {
+:root:has(.catalog) .page-sky {
   background: linear-gradient(var(--work-top), var(--work-bottom));
 }
 
-.snow {
+.particles {
   z-index: -1;
   pointer-events: none;
   position: fixed;
@@ -491,7 +486,11 @@ ul {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .status[data-ongoing="true"]:before {
+    animation: none;
+  }
   .js .reveal,
+  .js .reveal.is-in,
   .js .line > span {
     opacity: 1;
     animation: none;

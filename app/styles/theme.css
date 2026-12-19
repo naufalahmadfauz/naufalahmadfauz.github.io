@@ -3,9 +3,10 @@
   --aqua: #8be7ef;
   --work-top: #76cdf4;
   --work-bottom: #64beee;
-  --dusk: #2177a8;
-  --stratus: #0b2546;
-  --ground: lab(0.297123% 0.0455901 -0.852048);
+  --stratus: #7dbce3;
+  --ground-sky: #90c5e6;
+  --ground: #f3faff;
+  --night: lab(0.297123% 0.0455901 -0.852048);
   --cream: lab(93.0876% 0.35277 4.58177);
   --font-display: var(--bricolage), "Helvetica Neue", Arial, sans-serif;
   --font-voice: var(--fraunces), Georgia, "Times New Roman", serif;
@@ -22,16 +23,11 @@
   --dur-slow: 0.9s;
 }
 
-/* Night layers and fixed controls can share a viewport with daylight. */
+/* Document pages and overlays keep their own dark palette. */
 :root,
-#signal,
-#contact.layer,
-main:has(#contact.layer) ~ .footer,
 .menu,
 .header:has([aria-expanded="true"]),
 .is-locked .cursor,
-:root:has(#signal:hover, #contact.layer:hover, .header[data-dark]) .cursor,
-[data-dark],
 .lightbox {
   --ink: var(--cream);
   --ink-2: #f5f1e8cc;
@@ -63,6 +59,25 @@ main:has(#contact.layer) ~ .footer,
   --shade: #91d7f7;
   background: var(--horizon);
   color-scheme: light;
+}
+
+/* Stratus and Ground share the softer blues of the lower sky. */
+#signal,
+#contact.layer,
+main:has(#contact.layer) ~ .footer,
+[data-near-ground],
+:root:not(.is-locked):has(#signal:hover, #contact.layer:hover, .header[data-near-ground]) .cursor {
+  --ink: #102846;
+  --ink-2: #182f52;
+  --ink-3: #213b5c;
+  --ink-4: #284564;
+  --line: #18356340;
+  --line-strong: #18356390;
+  --lume: #004c5a;
+  --lume-dim: #05586a36;
+  --lume-ink: #fff;
+  --shade: var(--ground-sky);
+  color: var(--ink);
 }
 
 @media (min-width: 1024px) {

@@ -187,6 +187,14 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .horizon path,
+  .js .horizon .mono {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (max-width: 860px) {
   .cirrus-side {
     grid-template-columns: 1fr;
@@ -199,11 +207,11 @@
   }
 }
 
-/* Join the gradients at the section edges, behind the drifting particles.
-   Only the space after the project list fades into dusk, even when stacked. */
+/* Join the gradients at the Layer edges, behind the drifting particles. */
 #who::before,
 #work::before,
-#signal::before {
+#signal::before,
+#contact.layer::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -219,12 +227,22 @@
   background: linear-gradient(
     var(--work-top),
     var(--work-bottom) calc(100% - var(--layer-padding)),
-    var(--dusk)
+    var(--stratus)
   );
 }
 
 #signal::before {
-  background: linear-gradient(var(--dusk), #0c4770 var(--layer-padding), transparent);
+  background: linear-gradient(var(--stratus), var(--ground-sky) 93%);
+}
+
+#contact.layer::before {
+  background:
+    radial-gradient(ellipse 46% 31% at 60% 46%, #ffe5c2, #fff0dc88 45%, transparent),
+    linear-gradient(var(--ground-sky) 3%, #c9e6f6 40%, #f8f7ef 60%, var(--ground) 80%);
+}
+
+main:has(#contact.layer) ~ .footer {
+  background: var(--ground);
 }
 
 /* Altocumulus */
@@ -275,7 +293,7 @@
 
 .portrait-frame {
   aspect-ratio: 1;
-  background: linear-gradient(155deg, #0c4770, var(--stratus) 60%, #060d1a);
+  background: linear-gradient(155deg, #0c4770, #0b2546 60%, #060d1a);
   isolation: isolate;
   border-radius: 6px;
   width: 100%;
@@ -466,7 +484,7 @@
 
 .index-preview-tag {
   z-index: 2;
-  background: var(--ground);
+  background: var(--night);
   border-radius: 999px;
   padding: 6px 10px;
   position: absolute;
@@ -476,7 +494,7 @@
 
 @supports (color: color-mix(in lab, red, red)) {
   .index-preview-tag {
-    background: color-mix(in oklab, var(--ground) 70%, transparent);
+    background: color-mix(in oklab, var(--night) 70%, transparent);
   }
 }
 
@@ -853,7 +871,7 @@
 }
 
 .photo figcaption {
-  background: linear-gradient(180deg, transparent, var(--ground));
+  background: linear-gradient(180deg, transparent, var(--night));
   justify-content: space-between;
   gap: 12px;
   padding: 24px 14px 12px;
@@ -869,7 +887,7 @@
     background: linear-gradient(
       180deg,
       transparent,
-      color-mix(in oklab, var(--ground) 80%, transparent)
+      color-mix(in oklab, var(--night) 80%, transparent)
     );
   }
 }
@@ -922,7 +940,7 @@
 /* Photo viewer */
 .lightbox {
   z-index: 120;
-  background: var(--ground);
+  background: var(--night);
   grid-template-rows: auto 1fr auto;
   display: grid;
   position: fixed;
@@ -931,7 +949,7 @@
 
 @supports (color: color-mix(in lab, red, red)) {
   .lightbox {
-    background: color-mix(in oklab, var(--ground) 94%, transparent);
+    background: color-mix(in oklab, var(--night) 94%, transparent);
   }
 }
 
@@ -1012,109 +1030,195 @@
 
 /* Ground */
 #contact.layer {
+  --contact-padding: clamp(92px, 12svh, 150px);
+  display: flex;
+  flex-direction: column;
   min-height: 100svh;
-  padding-bottom: clamp(48px, 8vh, 96px);
+  padding-block: clamp(88px, 12svh, 144px) var(--contact-padding);
+  overflow-x: clip;
 }
 
-.contact-text {
-  color: var(--ink-2);
-  max-width: 28ch;
-  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.2rem);
+#contact .layer-head {
+  margin-bottom: clamp(28px, 5svh, 60px);
+  gap: 8px;
+}
+
+/* Anchor the high ridge above the links as they wrap on smaller screens. */
+.ground-ridges {
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  width: max(100%, 930px);
+  height: clamp(340px, min(54svh, 38vw), 700px);
+  bottom: calc(var(--contact-padding) + 40px);
+  left: 72%;
+  translate: -72% 0;
+}
+
+.ground-ridges svg {
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(black 48%, transparent 92%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ground-ridges::before {
+    content: "";
+    position: absolute;
+    inset: -12% -14% 54%;
+    opacity: 0.54;
+    background: url("./coastal-mist.avif") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(to right, transparent 12%, black 62%);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Soften the ridges behind the Altitude labels. */
+  #contact.layer::after {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 0 auto;
+    width: calc(var(--rail) + 1.4 * var(--gutter));
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, var(--ground) 73%);
+    mask-image: linear-gradient(transparent 12%, black 44%, black 77%, transparent);
+    opacity: 0.58;
+  }
 }
 
 .contact-title {
-  margin-top: 28px;
-  font-size: clamp(2.8rem, 1.6rem + 7vw, 8.5rem);
+  margin-block: auto;
+  margin-left: -0.038em;
+  padding-bottom: max(176px, 22svh);
+  font-size: clamp(4rem, min(9.2vw, 15svh), 10.75rem);
+}
+
+.contact-title .voice {
+  color: #174672;
+}
+
+.contact-text {
+  color: var(--ink-3);
+  font-size: clamp(1.05rem, 1.45vw, 1.55rem);
+  margin-bottom: 6px;
+  text-wrap: pretty;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  justify-content: space-between;
+}
+
+.contact-links a {
+  transition: color var(--dur-fast) ease;
+}
+
+.contact-links a:hover {
+  color: var(--lume);
 }
 
 .contact-email {
+  display: inline-flex;
+  gap: 0.3em;
+  align-items: center;
+  font-size: clamp(1.35rem, 2.45vw, 3rem);
   letter-spacing: -0.035em;
-  font-variation-settings: "opsz" 96;
-  color: var(--ink);
-  background-image: linear-gradient(var(--lume), var(--lume));
-  transition:
-    background-size 0.6s var(--ease-out),
-    color var(--dur-fast) ease;
+  line-height: 1.3;
+  font-weight: 500;
+  border-bottom: 1px solid currentColor;
   overflow-wrap: anywhere;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 2px;
-  margin-top: clamp(32px, 5vh, 56px);
-  font-size: clamp(1.15rem, 6.5vw, 4.4rem);
-  font-weight: 500;
-  line-height: 1;
-  display: inline-block;
 }
 
-.contact-email:hover {
-  color: var(--lume);
-  background-size: 100% 2px;
-}
-
-.socials {
-  border-top: 1px solid var(--line);
-  margin-top: clamp(56px, 9vh, 112px);
-  display: grid;
-}
-
-.socials a {
-  border-bottom: 1px solid var(--line);
-  transition:
-    color var(--dur-fast) ease,
-    padding-left var(--dur) var(--ease-out);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 0;
-  display: grid;
-}
-
-.socials a:hover {
-  color: var(--lume);
-  padding-left: 12px;
-}
-
-.socials a span:first-child {
-  letter-spacing: -0.01em;
-  align-items: center;
-  gap: 14px;
-  font-size: 1.15rem;
-  font-weight: 500;
-  display: flex;
-}
-
-.socials a svg {
-  color: var(--ink-3);
-  transition: color var(--dur-fast) ease;
+.contact-email svg {
+  width: 0.85em;
+  height: 0.85em;
   flex: none;
 }
 
-.socials a:hover svg {
-  color: var(--lume);
+.socials {
+  display: flex;
+  gap: 0 clamp(18px, 2vw, 36px);
+  flex-wrap: wrap;
 }
 
-.socials a .arrow {
-  color: var(--ink-4);
-  transition:
-    transform var(--dur) var(--ease-out),
-    color var(--dur-fast) ease;
+.socials a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.socials a:hover .arrow {
-  color: var(--lume);
-  transform: translate(3px, -3px);
+.socials a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
-@media (max-width: 600px) {
-  .socials a {
-    grid-template-columns: 1fr auto;
-    row-gap: 4px;
+@media (max-width: 1199px) {
+  .contact-links {
+    flex-direction: column;
+    align-items: start;
   }
-  .socials a .mono {
-    margin-left: 30px;
-    overflow-wrap: anywhere;
+  .ground-ridges {
+    bottom: calc(var(--contact-padding) + 96px);
   }
-  .socials a .arrow {
-    grid-area: 1 / 2 / 3;
+  .contact-title {
+    padding-bottom: max(188px, 22svh);
+  }
+}
+
+@media (max-width: 860px) {
+  .contact-title {
+    padding-bottom: 240px;
+    font-size: clamp(3rem, 13.9vw, 6.6rem);
+  }
+  .ground-ridges {
+    width: max(100%, 790px);
+    height: 263px;
+  }
+}
+
+@media (max-width: 540px) {
+  #contact .layer-head {
+    padding-bottom: 14px;
+  }
+  .ground-ridges {
+    left: 76%;
+    translate: -76% 0;
+    bottom: calc(var(--contact-padding) + 138px);
+  }
+  .contact-email {
+    font-size: 5.9vw;
+  }
+  .socials {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 9vw;
+  }
+}
+
+@media (max-width: 540px) and (max-height: 765px) {
+  #contact.layer {
+    padding-block: 76px 82px;
+  }
+  #contact .layer-head {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    gap: 4px;
+  }
+  .contact-title {
+    padding-bottom: 165px;
+    font-size: min(14vw, 7.5svh);
+  }
+  .ground-ridges {
+    bottom: 212px;
+    width: 572px;
+    height: 184px;
   }
 }

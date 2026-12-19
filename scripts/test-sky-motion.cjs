@@ -54,6 +54,39 @@ async function checkClouds(page, clip) {
   assert.ok(residual >= 2, "Expected the clouds to change shape as they drift");
 }
 
+async function checkFreckles(page) {
+  const canvas = page.locator("canvas.particles");
+  const sample = (id) =>
+    canvas.evaluate(async (el, id) => {
+      document.getElementById(id).scrollIntoView({ behavior: "instant" });
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      const { data } = el.getContext("2d").getImageData(0, 0, el.width, el.height);
+      let ivory = 0;
+      let blue = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] > 160 && data[i] > 230) ivory++;
+        if (data[i + 3] > 55 && data[i + 2] - data[i] > 50) blue++;
+      }
+      return { ivory, blue };
+    }, id);
+  const moving = () =>
+    canvas.evaluate(async (el) => {
+      const before = el.toDataURL();
+      for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
+      return before !== el.toDataURL();
+    });
+
+  assert.deepEqual(await sample("home"), { ivory: 0, blue: 0 });
+  for (const id of ["who", "work", "signal", "contact"]) {
+    const { ivory, blue } = await sample(id);
+    assert.ok(ivory > 30 && blue > 5, `Expected visible freckles at #${id}`);
+  }
+  assert.equal(await moving(), false, "Reduced motion should keep the freckles still");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.equal(await moving(), true, "Freckles should resume drifting without a reload");
+}
+
 async function checkSky(browser, { viewport, clip, hasTouch, isMobile = false }) {
   const page = await browser.newPage({ viewport, hasTouch, isMobile, reducedMotion: "no-preference" });
   await page.goto(url);
@@ -70,7 +103,7 @@ async function checkSky(browser, { viewport, clip, hasTouch, isMobile = false })
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.deepEqual(await states(), [], "Reduced motion should keep the sky still");
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await checkFreckles(page);
   assert.deepEqual(await states(), running, "Motion should resume without a reload");
   if (isMobile) {
     await page.setViewportSize({ width: viewport.height, height: viewport.width });

@@ -171,9 +171,6 @@
     position: fixed;
     bottom: 40px;
   }
-  .rail:has(.rail-marker[data-dark]) {
-    --line: #f5f1e824;
-  }
   .rail-track {
     background: var(--line);
     width: 1px;
@@ -254,27 +251,12 @@
   .rail-stop[aria-current="true"] span {
     color: var(--lume);
   }
-  /* A label can straddle the light and dark halves of the gradient. */
-  .rail-stop::before {
-    content: "";
-    z-index: -1;
-    position: absolute;
-    inset: -6px;
-    background: var(--shade);
-    filter: blur(15px);
-    opacity: 0;
-    transition: opacity var(--dur-fast) ease;
-  }
-  .rail-stop[data-dusk]::before {
-    opacity: 0.3;
-  }
-  .rail-stop[data-dusk][data-dark]::before {
-    opacity: 0.2;
-  }
-  .rail-stop[data-dusk],
-  .rail-stop[data-dusk] span {
+  .rail[data-near-ground] .rail-stop {
     color: var(--ink);
-    transition: none;
+    text-shadow:
+      0 0 2px var(--ground),
+      0 0 4px var(--ground),
+      0 0 8px var(--ground);
   }
 }
 
@@ -283,7 +265,7 @@
   z-index: 58;
   grid-template-rows: var(--header-h) 1fr auto;
   padding-inline: var(--gutter) calc(var(--gutter) + var(--rail));
-  background: var(--ground);
+  background: var(--night);
   display: grid;
   position: fixed;
   inset: 0;
@@ -291,7 +273,7 @@
 
 @supports (color: color-mix(in lab, red, red)) {
   .menu {
-    background: color-mix(in oklab, var(--ground) 92%, transparent);
+    background: color-mix(in oklab, var(--night) 92%, transparent);
   }
 }
 
@@ -434,7 +416,7 @@
 /* Route transitions */
 .curtain {
   z-index: 100;
-  background: var(--ground);
+  background: var(--night);
   pointer-events: none;
   will-change: transform;
   position: fixed;
@@ -444,7 +426,7 @@
 
 .curtain:before {
   content: "";
-  background: linear-gradient(180deg, transparent, var(--ground));
+  background: linear-gradient(180deg, transparent, var(--night));
   height: 18vh;
   position: absolute;
   top: -18vh;
