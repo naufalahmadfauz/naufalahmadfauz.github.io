@@ -82,6 +82,7 @@ async function checkFreckles(page) {
     const { ivory, blue } = await sample(id);
     assert.ok(ivory > 30 && blue > 5, `Expected visible freckles at #${id}`);
   }
+  assert.notEqual(await page.locator("body").evaluate((el) => getComputedStyle(el).cursor), "none");
   assert.equal(await moving(), false, "Reduced motion should keep the freckles still");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   assert.equal(await moving(), true, "Freckles should resume drifting without a reload");

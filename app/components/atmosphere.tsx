@@ -38,6 +38,7 @@ export function Atmosphere() {
     const mouse = { x: 0, y: 0 };
     const follower = { x: 0, y: 0 };
     let particles: ReturnType<typeof createParticles> = [];
+    let motion = false;
     let horizon = 0;
     let frame = 0;
     let last = performance.now();
@@ -47,7 +48,6 @@ export function Atmosphere() {
     };
     const draw = (now: number) => {
       frame = 0;
-      const motion = !preference.matches;
       const delta = motion ? Math.min(0.05, (now - last) / 1000) : 0;
       const phase = motion ? now / (home ? 3000 : 1800) : 0;
       last = now;
@@ -114,13 +114,14 @@ export function Atmosphere() {
       requestDraw();
     };
     const updateMotion = () => {
-      document.documentElement.classList.toggle("has-cursor", fine && !preference.matches);
+      motion = !preference.matches;
+      document.documentElement.classList.toggle("has-cursor", fine && motion);
       delete pointer.dataset.visible;
       delete pointer.dataset.pressed;
       requestDraw();
     };
     const move = (event: PointerEvent) => {
-      if (preference.matches) return;
+      if (!motion) return;
       mouse.x = event.clientX;
       mouse.y = event.clientY;
       if (!pointer.dataset.visible) {
