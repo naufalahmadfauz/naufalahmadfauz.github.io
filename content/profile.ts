@@ -4,19 +4,18 @@ export const profile = {
   name: "Naufal",
   fullName: "Naufal Ahmad Fauzan",
   role: "Backend & AI engineer",
-  availability: "Open for work",
   email: "naufalahmadfauz@gmail.com",
   github: "https://github.com/naufalahmadfauz",
   city: "Sumedang",
   country: "ID",
   coordinates: "-6.860115, 107.9181295",
   timeZone: "Asia/Jakarta",
-  intro:
-    "I’m Naufal. I build the systems behind travel bookings, sales reports and conversations with a voice agent.",
+  intro: "I’m Naufal. I build AI agents at Sawala and take photos in my spare time.",
   bio: [
     "I started building web applications in 2023 while studying Information Systems at Indonesia Computer University. I graduated in 2024 and began working as a backend engineer the following year.",
     "At Muslim 101, I worked on what happens between a traveller choosing an Umrah package and an agency getting paid. For MyWorkSpace, I built APIs that turn store visits into reports for sales teams.",
-    "These days, I’m building a voice agent for pizza orders at Sawala. A caller might know the nearest landmark but leave out their street number. When the address is unclear, the agent can ask for a map pin.",
+    "I’m now an AI chat engineer at Sawala, working mostly with clients in the ASEAN region. Companies hire our team to upgrade their chatbots. I use Cognigy to build AI agents for chat and voice.",
+    "I’ve worked with Grab ASEAN, and my current clients include HomePro and a pizza company. My next project is with PTT OR.",
   ],
 };
 
@@ -47,5 +46,5 @@ export const kit = {
   Languages: ["TypeScript", "JavaScript"],
   Web: ["Node.js", "Express.js", "Next.js"],
   Data: ["PostgreSQL", "Sequelize"],
-  Voice: ["Cognigy", "LivePerson"],
+  AI: ["Cognigy", "LivePerson"],
 };

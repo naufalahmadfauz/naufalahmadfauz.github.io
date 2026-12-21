@@ -16,17 +16,14 @@ function Cirrus() {
   return (
     <section id={id} className="wrap cirrus" data-altitude={altitude} aria-labelledby="home-title">
       <Sky />
-      <p className="cirrus-meta mono reveal is-in" style={delay(400)}>
-        <b>{profile.availability}</b>
-      </p>
       <div className="cirrus-body">
         <h1 id="home-title" className="display cirrus-title">
           <span className="line">
-            <span style={delay(200)}>Somewhere between</span>
-          </span>
+            <span style={delay(200)}>Woven from sunlit motion</span>
+          </span>{" "}
           <span className="line">
             <span style={delay(340)}>
-              <em className="voice">chaos</em>&amp; calm.
+              <em className="voice">and wide-open sky.</em>
             </span>
           </span>
         </h1>
@@ -69,8 +66,8 @@ function Who() {
       <div className="who-grid">
         <div>
           <p className="who-lead reveal" style={delay(80)}>
-            I’m {profile.fullName}, a backend and AI engineer based in {profile.city}, Indonesia.{" "}
-            <em>I design databases, build APIs and teach voice agents what to ask next.</em>
+            I’m {profile.fullName}, an AI engineer based in {profile.city}, Indonesia.{" "}
+            <em>I design databases, build APIs and teach AI agents what to ask next.</em>
           </p>
           <div className="who-columns prose reveal" style={delay(160)}>
             {profile.bio.map((paragraph) => (
@@ -113,14 +110,14 @@ function GroundRidges() {
 function Contact() {
   const networks = socials.filter(({ href }) => href.startsWith("https:"));
   return (
-    <Layer index={4} aside={`Alun-Alun ${profile.city} · ${profile.country}`}>
+    <Layer index={4} aside="Indonesia · UTC+7">
       <GroundRidges />
       <h2 id="contact-title" className="display contact-title">
-        Welcome to
+        Let’s work{" "}
         <br />
-        <em className="voice">{profile.city}.</em>
+        <em className="voice">together.</em>
       </h2>
-      <p className="contact-text">Have a project in mind? Let’s talk.</p>
+      <p className="contact-text">Send me a few details.</p>
       <div className="contact-links">
         <a href={`mailto:${profile.email}`} className="contact-email" data-cursor="Write">
           {profile.email} <ArrowUpRight aria-hidden="true" />

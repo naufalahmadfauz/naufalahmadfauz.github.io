@@ -90,10 +90,6 @@
   }
 }
 
-.cirrus-meta {
-  padding-top: clamp(8px, 3vh, 32px);
-}
-
 .cirrus-body {
   gap: clamp(24px, 4vh, 48px);
   margin-top: auto;
@@ -103,12 +99,18 @@
 
 .cirrus-title {
   margin-left: -0.04em;
-  font-size: clamp(3.2rem, 1.5rem + 8.2vw, 10rem);
+  font-size: clamp(4rem, 7.4vw, 10rem);
+}
+
+/* Give the italic descenders room inside the animated line. */
+.cirrus-title .line:last-child {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 .cirrus-title .voice {
   color: var(--ink);
-  margin-right: 0.12em;
+  margin-left: 0.04em;
 }
 
 .cirrus-side {
@@ -196,6 +198,9 @@
 }
 
 @media (max-width: 860px) {
+  .cirrus-title {
+    font-size: clamp(2rem, 10.4vw, 4rem);
+  }
   .cirrus-side {
     grid-template-columns: 1fr;
   }

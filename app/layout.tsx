@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     default: `${profile.name} — ${profile.role}`,
     template: `%s | ${profile.name}`,
   },
-  description: `${profile.fullName}, backend and AI engineer in ${profile.city}, Indonesia. Explore Muslim 101, MyWorkSpace and a voice agent in development with Cognigy.`,
+  description: `${profile.fullName}, AI engineer at Sawala based in ${profile.city}, Indonesia. Explore his work with Cognigy and his backend projects for Muslim 101 and MyWorkSpace.`,
   icons: {
     icon: [
       { url: publicPath("/meta/favicon.ico"), sizes: "any" },
@@ -76,9 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           {children}
           <footer className="wrap footer">
-            <p className="mono">
-              {profile.name} · {profile.city}, {profile.country}
-            </p>
+            <p className="mono">{profile.fullName}</p>
             <nav aria-label="Legal">
               <SiteLink href="/legal" className="mono">
                 Legal

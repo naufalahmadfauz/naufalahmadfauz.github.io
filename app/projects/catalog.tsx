@@ -22,7 +22,7 @@ export function Catalog() {
           </span>
         </h1>
         <p className="lead reveal is-in" style={delay(200)}>
-          Two backends I’ve built and a voice agent in progress.
+          My backend projects and the AI agents I build at Sawala.
         </p>
         <div className="catalog-tools reveal is-in" style={delay(320)}>
           <Filters label="projects" items={projects} selected={category} onSelect={setCategory} />

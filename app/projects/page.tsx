@@ -5,7 +5,7 @@ export const viewport = { colorScheme: "light", themeColor: "#76cdf4" };
 
 export const metadata = {
   title: { absolute: `Catalog | ${profile.fullName}` },
-  description: `${profile.fullName}’s backend work on Muslim 101 and MyWorkSpace, and a voice agent in development with Cognigy.`,
+  description: `Explore ${profile.fullName}’s conversational AI work with Cognigy at Sawala and backend projects for Muslim 101 and MyWorkSpace.`,
 };
 
 export default function ProjectsPage() {

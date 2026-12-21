@@ -24,6 +24,58 @@ async function checkStop(page, [id, altitude]) {
   assert.ok(Math.abs(top) <= 1, `${id} missed its stop by ${top}px`);
 }
 
+async function checkRailGlow(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  page.setDefaultTimeout(5000);
+  const start = Date.now();
+  await page.clock.install({ time: start });
+  await page.goto(home.href);
+  await page.waitForFunction(() => document.querySelector(".menu-foot b")?.textContent);
+  await page.evaluate(() => document.fonts.ready);
+
+  // Select Cumulus while the wheel animation is between pixels. A one-pixel
+  // undershoot leaves Altocumulus lit even though the URL says #work.
+  await page.clock.pauseAt(start + 60000);
+  await page.clock.runFor(32);
+  await page.evaluate(() => {
+    document.body.dispatchEvent(new WheelEvent("wheel", { deltaY: 106, bubbles: true, cancelable: true }));
+    document.querySelector('.rail-stop[href="#work"]').click();
+  });
+  await page.clock.runFor(1600);
+  await page.clock.resume();
+  await checkStop(page, stops[2]);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const tops = await page.locator("[data-altitude]").evaluateAll((layers) =>
+    layers.map((layer) => Math.round(layer.getBoundingClientRect().top + scrollY)),
+  );
+  for (const [index, [id]] of stops.entries()) {
+    // The current Layer stays lit through the last pixel before the next stop.
+    const top = index + 1 < tops.length ? tops[index + 1] - 1 : tops[index];
+    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), top);
+    await page.waitForFunction(
+      (id) => document.querySelector('.rail-stop[aria-current="true"]')?.hash === `#${id}`,
+      id,
+    );
+    const labels = await page.locator(".rail-stop").evaluateAll((links) =>
+      links.map((link) => ({
+        hash: link.hash,
+        name: getComputedStyle(link).textShadow,
+        altitude: getComputedStyle(link.querySelector("span")).textShadow,
+        backdrop: getComputedStyle(link, "::before").backgroundImage,
+      })),
+    );
+    const current = labels[index];
+    assert.notEqual(current.name, "none");
+    assert.equal(current.altitude, current.name);
+    assert.ok(labels.every((label) => label.backdrop === "none"), "Glow should only light the text");
+    const lit = labels.filter((label) => label.name === current.name).map((label) => label.hash);
+    assert.deepEqual(lit, [`#${id}`], `Unexpected rail glow at ${top}px`);
+  }
+  console.log("Desktop: interrupted scroll and glow between stops passed");
+  await page.close();
+}
+
 async function checkNavigation(browser, mobile) {
   const page = await browser.newPage({
     viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
@@ -77,6 +129,7 @@ async function checkBookmarks(browser) {
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   try {
+    await checkRailGlow(browser);
     await checkNavigation(browser, false);
     await checkNavigation(browser, true);
     await checkBookmarks(browser);

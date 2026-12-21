@@ -187,6 +187,7 @@
     mask-image: repeating-linear-gradient(#000 0 1px, transparent 1px 5%);
   }
   .rail-marker {
+    z-index: 1;
     background: var(--lume);
     width: 9px;
     height: 9px;
@@ -219,7 +220,6 @@
     text-shadow:
       0 0 3px var(--shade),
       0 1px 8px var(--shade);
-    transition: color var(--dur-fast) ease;
     flex-direction: column;
     align-items: flex-end;
     gap: 2px;
@@ -241,22 +241,33 @@
   }
   .rail-stop span {
     color: var(--ink-4);
-    transition: color var(--dur-fast) ease;
     font-size: 0.6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rail-stop {
+      transition:
+        color var(--dur-fast) ease,
+        text-shadow var(--dur-fast) ease;
+    }
+    .rail-stop span {
+      transition: color var(--dur-fast) ease;
+    }
   }
   .rail-stop:hover,
   .rail-stop[aria-current="true"] {
     color: var(--ink);
   }
+  .rail-stop[aria-current="true"] {
+    font-weight: 600;
+    text-shadow:
+      0 0 3px #fffd,
+      0 0 6px #ffffff80;
+  }
   .rail-stop[aria-current="true"] span {
     color: var(--lume);
   }
-  .rail[data-near-ground] .rail-stop {
-    color: var(--ink);
-    text-shadow:
-      0 0 2px var(--ground),
-      0 0 4px var(--ground),
-      0 0 8px var(--ground);
+  .rail[data-near-ground] .rail-stop:not([aria-current]) {
+    text-shadow: 0 0 3px var(--ground);
   }
 }
 

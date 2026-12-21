@@ -117,8 +117,10 @@ export function Navigation({ children }: { children: ReactNode }) {
         const target = document.getElementById(id);
         if (!target) return;
         if (scroller.current) {
+          // Match the rail's measured stop even during a fractional wheel animation.
+          const top = Math.round(target.getBoundingClientRect().top + window.scrollY);
           const offset = -parseFloat(getComputedStyle(target).scrollMarginTop);
-          scroller.current.scrollTo(target, { duration: 1.4, offset });
+          scroller.current.scrollTo(top, { duration: 1.4, offset });
         } else {
           target.scrollIntoView({
             behavior: matchMedia(reducedMotion).matches ? "instant" : "smooth",

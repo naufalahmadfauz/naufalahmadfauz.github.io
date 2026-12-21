@@ -31,7 +31,7 @@ export function Work() {
   }, []);
 
   return (
-    <Layer index={2} aside="Backend systems and voice AI.">
+    <Layer index={2} aside="Backend systems and conversational AI.">
       <div className="index">
         <ProjectLink
           project={active}
