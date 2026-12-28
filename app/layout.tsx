@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { photos } from "../content/photos";
 import { profile } from "../content/profile";
 import { Atmosphere } from "./components/atmosphere";
 import { publicPath } from "./components/format";
@@ -73,7 +74,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div id="top" />
         <Navigation>
           <Atmosphere />
-          <Header />
+          <Header hasPhotos={photos.length > 0} />
           {children}
           <footer className="wrap footer">
             <p className="mono">{profile.fullName}</p>

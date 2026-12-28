@@ -114,6 +114,15 @@ async function checkBookmarks(browser) {
   const old = home.pathname === "/" ? new URL("portofolio/", home) : home;
   for (const [hash, index] of [["surface", 0], ["work", 2], ["photos", 3], ["void", 4]]) {
     await page.goto(new URL(`?from=bookmark#${hash}`, old).href);
+    await page.locator("main h1").waitFor();
+    if (hash === "photos" && await page.locator("#photos").count()) {
+      await page.waitForFunction(() =>
+        Math.abs(document.getElementById("photos").getBoundingClientRect().top) <= 1 &&
+        document.querySelector('.rail-stop[aria-current="true"]')?.hash === "#signal"
+      );
+      assert.equal(page.url(), `${home.href}?from=bookmark#photos`);
+      continue;
+    }
     await checkStop(page, stops[index]);
     assert.equal(page.url(), `${home.href}?from=bookmark#${stops[index][0]}`);
   }

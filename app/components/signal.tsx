@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 import activity from "../../content/activity.json";
+import { photoCredit, photos } from "../../content/photos";
 import { kit, profile } from "../../content/profile";
 import { newTab } from "./format";
+import { Gallery } from "./gallery";
 import { Layer } from "./layer";
 
 const total = activity.days.reduce((sum, day) => sum + day.count, 0);
@@ -19,6 +21,7 @@ export function Signal() {
   return (
     <Layer index={3} aside={`As of ${asOf.format(new Date(activity.to))}.`}>
       <SignalGrid />
+      {photos.length > 0 && <Gallery photos={photos} credit={photoCredit} />}
     </Layer>
   );
 }

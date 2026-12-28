@@ -5,7 +5,7 @@ The portfolio presents Naufal’s work on a descent through the clouds above Sum
 ## Language
 
 **Layer**:
-One of five stops on the descent: Cirrus (Home), Altocumulus (Who), Cumulus (Work), Stratus (**Signal** and **Kit**), and Ground (Contact).
+One of five stops on the descent: Cirrus (Home), Altocumulus (Who), Cumulus (Work), Stratus (**Signal**, **Kit**, and the **Gallery**), and Ground (Contact).
 _Avoid_: Zone
 
 **Altitude**:
@@ -24,3 +24,6 @@ Naufal’s public GitHub contribution activity over the last twelve months.
 
 **Kit**:
 The languages, web technologies, and tools the developer uses.
+
+**Gallery**:
+The collection of Naufal’s photographs shown under “Photos” in the Stratus **Layer**.

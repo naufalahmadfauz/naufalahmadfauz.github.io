@@ -319,6 +319,7 @@
 }
 
 .menu-layer {
+  position: relative;
   border-bottom: 1px solid var(--line);
   letter-spacing: -0.03em;
   font-variation-settings: "opsz" 96;
@@ -344,8 +345,22 @@
   transform: none;
 }
 
-.menu-layer:hover {
+.menu-layer-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.menu-layer-name:hover,
+.menu-layer-hint a:hover {
   color: var(--lume);
+}
+
+.menu-layer-hint a {
+  position: relative;
+  padding-block: 6px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .menu-layer .mono {

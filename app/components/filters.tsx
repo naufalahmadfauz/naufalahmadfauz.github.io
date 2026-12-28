@@ -11,12 +11,7 @@ export function Filters({ label, items, selected, onSelect }: FiltersProps) {
     counts.set(category, (counts.get(category) ?? 0) + 1);
   }
   return (
-    <div
-      className="filters"
-      role="group"
-      aria-label={`Filter ${label}`}
-      style={label === "photos" ? { justifyContent: "flex-end", marginTop: 12 } : undefined}
-    >
+    <div className="filters" role="group" aria-label={`Filter ${label}`}>
       {Array.from(counts, ([category, count]) => (
         <button
           key={category}

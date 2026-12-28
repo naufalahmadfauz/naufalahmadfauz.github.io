@@ -98,7 +98,7 @@ function Clock() {
   return <b>{time}</b>;
 }
 
-export function Header() {
+export function Header({ hasPhotos }: { hasPhotos: boolean }) {
   const pathname = usePathname();
   const home = pathname === "/";
   const initialAltitude = home
@@ -178,17 +178,33 @@ export function Header() {
         <div className="menu-body">
           <nav className="menu-layers" aria-label="Sky layers">
             {links.map(({ name, hint, href }, index) => (
-              <SiteLink
+              <div
                 key={name}
-                href={href}
-                onClick={close}
                 className="menu-layer"
                 style={{ "--i": index } as CSSProperties}
               >
                 <span className="mono">{numberLabel(index)}</span>
-                <span>{name}</span>
-                <span className="menu-layer-hint">{hint}</span>
-              </SiteLink>
+                <SiteLink
+                  className="menu-layer-name"
+                  href={href}
+                  onClick={close}
+                  aria-label={`${name} — ${hint}`}
+                >
+                  {name}
+                </SiteLink>
+                <span className="menu-layer-hint">
+                  {hasPhotos && href === hrefFor("signal") ? (
+                    <>
+                      Signal, Kit &amp;{" "}
+                      <SiteLink href={hrefFor("photos")} onClick={close}>
+                        Photos
+                      </SiteLink>
+                    </>
+                  ) : (
+                    hint
+                  )}
+                </span>
+              </div>
             ))}
           </nav>
           <div className="menu-side">

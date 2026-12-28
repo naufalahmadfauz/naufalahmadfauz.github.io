@@ -134,9 +134,13 @@ export function Navigation({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const restore = () => {
+      // A gallery selection restores the original #photos destination within Stratus.
+      let target = document.getElementById(location.hash.slice(1));
       const alias = pathname === "/" && oldBookmarks.get(location.hash);
-      if (alias) history.replaceState(history.state, "", alias);
-      const target = document.getElementById(location.hash.slice(1));
+      if (!target && alias) {
+        history.replaceState(history.state, "", alias);
+        target = document.getElementById(alias.slice(1));
+      }
       if (target) target.scrollIntoView({ behavior: "instant" });
       else if (destination.current) window.scrollTo({ top: 0, behavior: "instant" });
       scroller.current?.resize();
